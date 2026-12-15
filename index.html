@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<style>
+/* Popup container - can be anything you want */
+.popup {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* The actual popup */
+.popup .popuptext {
+  visibility: hidden;
+  width: 100%;
+  background-color: #555;
+  color: #fff;
+  text-align: left;
+  border-radius: 6px;
+  padding: 4px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  margin-left: -120px;
+}
+
+@media (min-width: 400px) {
+.popup .popuptext {
+  visibility: hidden;
+  width: 380px;
+  background-color: #555;
+  color: #fff;
+  text-align: left;
+  border-radius: 6px;
+  padding: 4px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  margin-left: -120px;
+}}
+
+@media (min-width: 620px) {
+.popup .popuptext {
+  visibility: hidden;
+  width: 580px;
+  background-color: #555;
+  color: #fff;
+  text-align: left;
+  border-radius: 6px;
+  padding: 4px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  margin-left: -120px;
+}}
+
+
+/* Popup arrow */
+.popup .popuptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #555 transparent transparent transparent;
+}
+
+/* Toggle this class - hide and show the popup */
+.popup .show {
+  visibility: visible;
+}
+</style>
+
+
+  <!-- Basic Page Needs
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta charset="utf-8">
+  <title>Ivan V. Bajić</title>
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <!-- Mobile Specific Metas
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- FONT
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet" type="text/css">
+
+  <!-- CSS
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link rel="stylesheet" href="https://www.sfu.ca/~ibajic/css/normalize.css">
+  <link rel="stylesheet" href="https://www.sfu.ca/~ibajic/css/skeleton.css">
+  <link rel="stylesheet" href="https://www.sfu.ca/~ibajic/css/custom.css">
+  <link rel="stylesheet" href="https://www.sfu.ca/~ibajic/css/mastodon-timeline.css" />
+  <script src="https://www.sfu.ca/~ibajic/css/mastodon-timeline.js"></script>
+  
+  
+
+  <!-- Favicon
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <link rel="icon" type="image/jpg" href="https://www.sfu.ca/~ibajic/images/IVAN_BAJIC_05lr_square_32x32.jpg">
+
+</head>
+<body>
+
+  <!-- Primary Page Layout
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+  <div class="container">
+    <section class="header">
+	  <div class="value-props row">
+        <div class="one-half column">
+          <img src="https://www.sfu.ca/~ibajic/images/Ivan_200x300.jpg" align="left">
+        </div>
+		<div class="one-half column" style="text-align: left">
+		  <p><br></p>
+          <font size="5" color="black">Ivan V. Bajić</font>
+          <p>School of Engineering Science<br>
+		     Simon Fraser University<br>
+			 8888 University Drive<br>
+			 Burnaby, BC, V5A 1S6, Canada<br>
+			 T: +1-778-782-7159<br>
+			 F: +1-778-782-4951<br>
+			 E: ibajic@ensc.sfu.ca<br>
+			 <img src="https://www.sfu.ca/~ibajic/images/tlogo.png" width=20 align="top"> <a href="https://twitter.com/IvanBajic" target=_blank>@IvanBajic</a>
+			 <img src="https://www.sfu.ca/~ibajic/images/mlogo.png" width=20 align="top"> <a rel="me" href="https://mastodon.social/@IvanBajic">@IvanBajic</a>
+			 </p>
+        </div>
+      </div>
+	</section>
+
+  
+  
+    <div class="navbar-spacer"></div>
+      <nav class="navbar">
+        <div class="container">
+          <ul class="navbar-list">
+            <li class="navbar-item"><a class="navbar-link" href="#bio">Bio</a></li>
+			<li class="navbar-item"><a class="navbar-link" href="#teaching">Teaching</a></li>
+		    <li class="navbar-item"><a class="navbar-link" href="#research">Research</a></li>
+		    <li class="navbar-item"><a class="navbar-link" href="#publications">Publications</a></li>
+		    <li class="navbar-item"><a class="navbar-link" href="#software">Software</a></li>
+		    <li class="navbar-item"><a class="navbar-link" href="#data">Data</a></li>
+			<li class="navbar-item"><a class="navbar-link" href="https://www.sfu.ca/~ibajic/ivbcv_web.pdf" target=_blank>CV</a></li>
+		    <li class="navbar-item"><a class="navbar-link" href="#openings">Openings</a></li>
+          </ul>
+        </div>
+      </nav>
+	
+	
+	<!-- <a class="twitter-timeline" data-height="280" href="https://twitter.com/IvanBajic?ref_src=twsrc%5Etfw">Tweets by IvanBajic</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> -->
+	
+	<!-- <a class="twitter-timeline" data-height="280" href="https://twitter.com/IvanBajic?ref_src=twsrc%5Etfw">Tweets by IvanBajic</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script> -->
+	
+		
+	<!-- Mastodon timeline -->
+	<!-- this did not work
+	<div class="mt-timeline">
+		<div id="mt-body" class="mt-body" role="feed">
+			<div class="loading-spinner"></div>
+		</div>
+	</div>
+	-->
+	
+	<iframe allowfullscreen sandbox="allow-top-navigation allow-scripts allow-popups allow-popups-to-escape-sandbox" frameBorder="0" style="border-style: none;width: 100%; height: 280px;" src="https://mastofeed.com/apiv2/feed?userurl=https%3A%2F%2Fmastodon.social%2Fusers%2FIvanBajic&theme=light&size=100&header=false&replies=false&boosts=false"></iframe>
+
+	<!-- Bio -->
+    <div class="docs-section" id="bio">		
+	    <h6 class="docs-header">Bio</h6>
+	     <p>I am a Professor of Engineering Science at Simon Fraser University. My professional interests revolve around signal processing, machine learning, and their applications in image and video processing, coding, communications, and collaborative intelligence. My group's work has received a number of international recognitions, including the 2023 IEEE TCSVT Best Paper Award, conference paper awards at ISCAS 2023, MMSP 2022, ICIP 2019, and ICME 2012, as well as other recognitions (e.g., paper award finalist, top n%) at Asilomar, ICIP, ICME, ISBI, and CVPR. This is in large part due to my outstanding students, among whom are recipients of the Vanier Scholarship, multiple Governor General's Gold Medalists, NSERC Doctoral and Masters Scholars, and winners of competitive conference travel grants.</p> 
+		 <p>I have served on the organizing and program committees of the main conferences and workshops in my field, and have received several awards in these roles, including Outstanding Reviewer Award (six times), Outstanding Area Chair Award, and Outstanding Service Award. I was the Chair of the Vancouver Chapter of the IEEE Signal Processing Society in 2013-2019, during which the Chapter received the Chapter of the Year Award from IEEE SPS. I was the Chair of the IEEE Multimedia Signal Processing Technical Committee during 2022-2023. I have served on editorial boards of several journals, including IEEE Signal Processing Letters, IEEE Signal Processing Magazine, IEEE Transactions on Multimedia, and Signal Processing: Image Communication in roles such as Senior Area Editor, Area Editor, and Associate Editor.</p>
+		 
+	     <p>I was born in Belgrade, Serbia, in 1976. I received the B.Sc.Eng. degree (<em>summa cum laude</em>) in Electronic Engineering from the University of Natal, South Africa, in 1998, and the M.S. degree in Electrical Engineering, the M.S. degree in Mathematics, and the Ph.D. degree in Electrical Engineering from Rensselaer Polytechnic Institute, Troy, NY, USA, in 2000, 2002, and 2003, respectively.</p>
+	     <p>Besides professional life, I am also a wine enthusiast. I’ve been fortunate enough to visit some of the top wine producing regions in the world in the last number of years, including the Napa and Sonoma valleys in California, Cape Town/Stellenbosch region in South Africa, La Rioja in Spain, Douro valley in Portugal, Chianti in Italy and, closer to home, Okanagan and Cowichan valleys in British Columbia, as well as the Olympic Peninsula wineries in Washington State.</p> 
+	</div>
+	
+	<!-- Teaching -->
+    <div class="docs-section" id="teaching">
+	    <h6 class="docs-header">Teaching</h6>
+	     <p><strong>At SFU</strong> (2005 - present):</p>
+		  <ul class = "course">
+			<li> ENSC 180 - Introduction to Engineering Analysis Tools
+				<ul>
+                    <li>Spring 2015</li>
+				</ul>
+	        </li>
+	        <li> ENSC 380 - Linear Systems
+				<ul>
+                    <li>Spring 2006, 2007, 2015, Fall 2019</a> </li>
+				</ul>
+			</li>
+			<li> ENSC 424 - Multimedia Communications Engineering 
+				<ul>
+                    <li>Fall 2006, 2007, 2008, 2009, 2010, 2011, 2018, 2026 </li>
+				</ul>
+			</li>
+			<li> ENSC 428 - Digital Communications
+				<ul>
+                    <li>Spring 2009, Summer 2014, Spring 2018, 2020 </li>
+                </ul>
+			</li>
+			<li> ENSC 429 - Digital Signal Processing
+				<ul>
+                    <li>Summer 2023, 2025, 2026 </li>
+                </ul>
+			</li>
+			<li> ENSC 802 - Stochastic Systems
+				<ul>
+                    <li>Fall 2010, 2011, 2012, 2016, 2021, 2022, 2023, 2025</li>
+				</ul>
+			</li>
+            <li> ENSC 808 - Information Theory
+				<ul>
+                    <li>Summer 2007, Spring 2008, 2010, 2012, 2023 </li>
+				</ul>
+			</li>
+			<li> ENSC 813/413 - Deep Learning Systems in Engineering
+                <ul>
+                    <li>Fall 2017, Spring 2019, 2020, 2021, 2022, 2024, 2026</li>
+		        </ul>
+            </li>
+			<li> ENSC 861 - Source Coding for Digital Communications
+                <ul>
+                    <li>Fall 2015</li>
+		        </ul>
+            </li>
+	      </ul>
+	
+	     <p><strong>At UM</strong> (2003-2005):</p>
+		  <ul class = "course">
+            <li> EEN 404 - Communication Systems
+				<ul> 
+					<li>Spring 2004, 2005 </li>
+                </ul>
+			</li>
+			<li> EEN 436 - Introduction to Digital Signal Processing 
+				<ul>
+					<li>Fall 2003 </li>
+				</ul>
+            </li>
+			<li> EEN 538 - Introduction to Digital Image Processing 
+				<ul>
+					<li>Fall 2004 </li>
+				</ul>
+			</li>
+	      </ul>
+	</div>
+	
+	
+	<!-- Research -->
+    <div class="docs-section" id="research">
+		<h6 class="docs-header">Research</h6>
+		
+		<p>My research interests are in the field of signal processing and its many applications. Signal processing is the science behind our digital life. In our work, my students, collaborators, and I, use the tools from signal processing, machine/deep learning, probability, statistics and optimization to analyze and solve  problems related to all kinds of signals - images, video, audio, power - and others. Most of this work takes place in the <a href="http://multimedia.fas.sfu.ca" target="_blank" class="style3">Multimedia Lab</a> (ASB 8803.1) and the <a href="http://compsust.fas.sfu.ca/" target="_blank" class="style3">Computational Sustainability Lab</a>. Some of my ongoing projects are listed below. <!-- please click on the corresponding image to learn more. -->
+		</p>
+		
+		<div class="value-props row">
+			<div class="one-third column">
+				<img src="https://www.sfu.ca/~ibajic/images/ci_200.jpg" align="left">
+			</div>
+			<div class="two-thirds column" style="text-align: left">
+				<font size="4" color="black">Collaborative intelligence</font>
+				<br>
+				<p>Collaborative intelligence is a way to distribute computation of an Artificial Intelligence (AI) model across multiple devices. It has been shown to be an efficient way to deploy AI on mobile devices and is one of the promising avenues to bring AI "to the edge." We want to understand the various trade-offs in designing collaborative intelligence systems, and to develop efficient tools for their deployment, including model splitting, feature compression, feature transmission, error control, feature error concealment, and others. 
+				<div class="popup" onclick="myPopupFunction_CI()">Click to see selected publications.
+					<span class="popuptext" id="myPopup_CI">
+						<ul>
+							<li>K. Uyanik et al., “Grad-FEC: Unequal loss protection of deep features in collaborative intelligence,” <em>Proc. IEEE ICIP</em>, Kuala Lumpur, Malaysia, Oct. 2023. [<a href="https://arxiv.org/abs/2307.01846" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>N. Shlezinger and I. V. Bajić, “Collaborative inference for AI-Empowered IoT devices,” <em>IEEE Internet of Things Magazine</em>, vol. 5, no. 4, pp. 92-98, Dec. 2022. [<a href="https://ieeexplore.ieee.org/document/10012474" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2207.11664" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>S. R. Alvar et al., “License plate privacy in collaborative visual analysis of traffic scenes,” <em>Proc. IEEE MIPR'22</em>, Aug. 2022. [<a href="https://ieeexplore.ieee.org/document/9874493" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2205.01724" class="bodyText style3" target="_blank">arXiv</a>]</li>
+							<li>S. R. Alvar and I. V. Bajić, “Pareto-optimal bit allocation for collaborative intelligence,”  <em>IEEE Trans. Image Processing</em>, vol. 30, pp. 3348-3361, Feb. 2021. [<a href="https://ieeexplore.ieee.org/document/9364873" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2009.12430" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>A. Dhondea et al., “CALTeC: Content-adaptive linear tensor completion for collaborative intelligence,” <em>Proc. IEEE ICIP'21</em>, pp. 2179-2183, Anchorage, AK, Sep. 2021. [<a href="https://ieeexplore.ieee.org/document/9506372" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2106.05531" class="bodyText style3" target="_blank">arXiv</a>]</li>
+							<li>I. V. Bajić, “Latent space inpainting for loss-resilient collaborative object detection,” <em>Proc. IEEE ICC'21</em>, Montreal, Canada, Jun. 2021. [<a href="https://ieeexplore.ieee.org/document/9500417" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2102.00142" class="bodyText style3" target="_blank">arXiv</a>]</li>
+							<li>M. Ulhaq and I. V. Bajić, “Latent space motion analysis for collaborative intelligence,”  <em>Proc. IEEE ICASSP'21</em>, pp. 8498-8502, Toronto, Canada, Jun. 2021. [<a href="https://ieeexplore.ieee.org/document/9413603" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2102.04018" class="bodyText style3" target="_blank">arXiv</a>]</li>
+							<li>I. V. Bajić, W. Lin, and Y. Tian, “Collaborative intelligence: Challenges and opportunities,” <em>Proc. IEEE ICASSP'21</em>, pp. 8493-8497, Toronto, Canada, Jun. 2021. [<a href="https://ieeexplore.ieee.org/document/9413943" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2102.06841" class="bodyText style3" target="_blank">arXiv</a>]</li>
+						</ul>
+					</span>
+				</div>
+				<!-- <a href="https://www.researchgate.net/project/Collaborative-Intelligence-3" target="_blank" class="style3">Read more</a> -->
+				<!--be able to make our Much of my recent research has been focused on <strong>multimedia ergonomics</strong>. You can learn more about it in the following <a href="http://www.sfu.ca/~ibajic/multimedia_ergonomics.html" target="_blank" class="style3">article</a>. -->
+				</p>
+			</div>
+		</div>
+		
+		<div class="value-props row">
+			<div class="one-third column">
+				<img src="https://www.sfu.ca/~ibajic/images/cfm_200.jpg" align="left">
+			</div>
+			<div class="two-thirds column" style="text-align: left">
+				<font size="4" color="black">Coding for machines</font>
+				<br>
+				<p>Much of the sensory information captured today is intended for automated machine-based analysis, rather than human use. 
+				<!--Applications include remote monitoring, surveillance, diagnostics, autonomous driving and navigation, smart homes / buildings / neighborhoods / cities, and so on. -->
+				This necessitates rethinking of traditional compression and pre-/post-processing methods to facilitate efficient machine-based analysis. We are interested in understanding fundamental limits as well as creating practical solutions for signal compression targeted at machine use. Our group is among the pioneers in this field, having been the first to demonstrate significant gains in coding for object detection (at <a href="https://ieeexplore.ieee.org/document/8451100" target="_blank" class="style3">ICIP 2018</a>) and point cloud classification (<a href="https://arxiv.org/abs/2308.05959" target="_blank" class="style3">MMSP 2023</a>), and to derive the first rate-distortion results (<a href="https://arxiv.org/abs/2107.08373" target="_blank" class="style3">arXiv 2021</a>, <a href="https://ieeexplore.ieee.org/document/9741390" target="_blank" class="style3">TIP 2022</a>) in this area. 
+				<div class="popup" onclick="myPopupFunction_CfM()">Click to see selected publications.
+					<span class="popuptext" id="myPopup_CfM">
+						<ul>
+							<li>A. Harell, Y. Foroutan, N. Ahuja, P. Datta, B. Kanzariya, V. S. Somayazulu, O. Tickoo, A. de Andrade, and I. V. Bajić, “Rate-distortion theory in coding for machines and its application,” accepted for publication in <em>IEEE Trans. Pattern Analysis and Machine Intelligence</em>, Mar. 2025. [<a href="https://arxiv.org/abs/2305.17295" class="bodyText style3" target="_blank">arXiv</a>]</li>
+							<li>H. Hadizadeh and I. V. Bajić, “Learned scalable video coding for humans and machines,” <em>EURASIP J. Image and Video Processing</em>, vol. 2024, article no. 41, Special Issue on Visual Coding for Humans and Machines, Nov. 2024. [<a href="https://rdcu.be/d0l6L" class="bodyText style3" target="_blank">DOI</a>] [<a href="https://arxiv.org/abs/2307.08978" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/hadipardis/svc" class="bodyText style3" target="_blank">GitHub</a>]</li>
+							<li>M. Ulhaq and I. V. Bajić, “Scalable human-machine point cloud compression,” <em>Proc. PCS</em>, Taichung, Taiwan, June 2024. [<a href="https://arxiv.org/abs/2402.12532" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>M. Ulhaq and I. V. Bajić, “Learned point cloud compression for classification,” <em>Proc. IEEE MMSP</em>, Poitiers, France, Sept. 2023. [<a href="https://arxiv.org/abs/2308.05959" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>H. Hadizadeh and I. V. Bajić, “Learned scalable video coding for humans and machines,” <em>arXiv preprint arXiv:2307.08978</em>, Jul. 2023. [<a href="https://arxiv.org/abs/2307.08978" class="bodyText style3" target="_blank">arXiv</a>]</li>
+							<li>A. Harell et al., “Rate-distortion theory in coding for machines and its application,” <em>arXiv preprint arXiv:2305.17295</em>, May 2023. [<a href="https://arxiv.org/abs/2305.17295" class="bodyText style3" target="_blank">arXiv</a>]</li>
+							<li>A. de Andrade et al., “Conditional and residual methods in scalable coding for humans and machines,” <em>Proc. IEEE ICME Workshop on Coding for Machines</em>, Brisbane, Australia, Jul. 2023. [<a href="https://arxiv.org/abs/2305.02562" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/adeandrade/research/tree/main/projects/conditional-residual" class="bodyText style3" target="_blank">code</a>] </li>
+							<li>B. Azizian and I. V. Bajić, “Privacy-preserving feature coding for machines,” <em>Proc. Picture Coding Symposium</em>, San Jose, CA, USA, Dec. 2022. [<a href="https://ieeexplore.ieee.org/document/10018066" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2210.00727" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>H. Choi and I. V. Bajić, “Scalable image coding for humans and machines,” <em>IEEE Trans. Image Processing</em>, vol. 31, pp. 2739-2754, Mar. 2022. [<a href="https://ieeexplore.ieee.org/document/9741390" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2107.08373" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>R. A. Cohen et al., “Lightweight compression of intermediate neural network features for collaborative intelligence,” <em>IEEE Open J. Circuits Syst.</em>, vol. 2, pp. 350-362, May 2021. [<a href="https://ieeexplore.ieee.org/document/9430648" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2105.07102" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>H. Choi and I. V. Bajić, “Deep feature compression for collaborative object detection,” <i>Proc. IEEE ICIP'18</i>, pp. 3743-3747, Athens, Greece, Oct. 2018. [<a href="https://ieeexplore.ieee.org/document/8451100" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+							<li>H. Choi and I. V. Bajić, “High efficiency compression for object detection,” <i>Proc. IEEE ICASSP'18</i>, pp. 1729-1796, Calgary, AB, Apr. 2018. [<a href="https://ieeexplore.ieee.org/document/8462653" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+						</ul>
+					</span>
+				</div>
+				<!-- <a href="https://www.researchgate.net/project/Coding-for-Machines" target="_blank" class="style3">Read more</a> -->
+				</p>
+			</div>
+		</div>
+		
+		<!--
+		<div class="value-props row">
+			<div class="one-third column">
+				<a href="https://www.researchgate.net/project/Multimedia-Ergonomics" target="_blank" class="style3"><img src="images/7-Eye-Reflection_200.png" align="left"></a>
+			</div>
+			<div class="two-thirds column" style="text-align: left">
+				<font size="4" color="black">Multimedia ergonomics</font>
+				<br>
+				<p>The word <em>ergonomics</em> probably makes you think about comfortable chairs or pillows. But physical objects are not the only things we interact with. You likely spend a good portion of each day looking at images or video, listening to music, or browsing websites. Are these digital objects comfortable? We want to understand how people interact with digital objects, especially multimedia signals, in order to facilitate better user experience and more seamless interaction with our digital environment. <a href="https://www.researchgate.net/project/Multimedia-Ergonomics" target="_blank" class="style3">Read more</a>
+				</p>
+			</div>
+		</div>
+		-->
+		
+		<div class="value-props row">
+			<div class="one-third column">
+				<img src="https://www.sfu.ca/~ibajic/images/from_matrix_2.png" align="left">
+			</div>
+			<div class="two-thirds column" style="text-align: left">
+				<font size="4" color="black">Compressed vision</font>
+				<br>
+				<p>In the cult movie <a href="https://en.wikipedia.org/wiki/The_Matrix" target="_blank" class="style3"> The Matrix</a>, the character called Cypher is able to spot objects and people from endless streams of coded data. "I don't even see the code, all I see is blonde, brunette, redhead," he says. Is this really possible? For humans, unlikely. But we have suceeded in training machines to do something like that. Being able to analyze compressed streams, without decoding, is one of the key technologies needed to handle massive amounts of video in the era of Big Data. 
+				<div class="popup" onclick="myPopupFunction_CV()">Click to see selected publications.
+					<span class="popuptext" id="myPopup_CV">
+						<ul>
+							<li>S. R. Alvar et al., “Can you find a face in a HEVC bitstream?” <i>Proc. IEEE ICASSP</i>, pp. 1288-1292, Calgary, AB, Apr. 2018. [<a href="https://ieeexplore.ieee.org/document/8462654" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+							<li>S. H. Khatoonabadi et al., “Compressed-domain visual saliency models: A comparative study,” <i>Multimedia Tools and Applications</i>, vol. 76, no. 24, pp. 26297–26328, Dec. 2017. [<a href="https://doi.org/10.1007/s11042-016-4124-5" class="bodyText style3" target="_blank">DOI</a>]</li>
+							<li>H. Choi and I. V. Bajić, “HEVC intra features for human detection,” <em>Proc. IEEE GlobalSIP'17</em>, pp. 393-397, Montreal, QC, Nov. 2017. [<a href="https://www.researchgate.net/publication/319406058_HEVC_Intra_Features_for_Human_Detection" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+							<li>H. Choi and I. V. Bajić, “Corner proposals from HEVC bitstreams,” <em>Proc. IEEE ISCAS'17</em>, pp. 1-4, Baltimore, MD, May 2017. [<a href="https://www.researchgate.net/publication/315678696_Corner_Proposals_from_HEVC_Bitstreams" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+							<li>S. H. Khatoonabadi et al., “Compressed-domain correlates of human fixations in dynamic scenes,” <i>Multimedia Tools and Applications</i>, vol. 74, no. 22, pp. 10057-10075, Nov. 2015. [<a href="https://doi.org/10.1007/s11042-015-2802-3" class="bodyText style3" target="_blank">DOI</a>] [<a href="http://www.sfu.ca/~ibajic/software/kbs_pivp2014_code.rar" class="bodyText style3" target="_blank">code</a>]</li>
+							<li>S. H. Khatoonabadi et al., “How many bits does it take for a stimulus to be salient?,” <i>Proc. IEEE CVPR'15</i>, pp. 5501-5510, Boston, MA, Jun. 2015. [<a href="https://www.researchgate.net/publication/274382813_How_many_bits_does_it_take_for_a_stimulus_to_be_salient" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="http://www.sfu.ca/~ibajic/software/kvbs_cvpr2015.rar" class="bodyText style3" target="_blank">code</a>] </li>
+							<li>S. H. Khatoonabadi and I. V. Bajić, "Video object tracking in the compressed domain using spatio-temporal Markov random fields," <em>IEEE Trans. Image Processing</em>, vol. 22, no. 1, pp. 300-313, Jan. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6272352" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://www.researchgate.net/publication/258938622_ST-MRF_tracking" target="_blank" class="bodyText style3">code</a>]</li>
+							<li>Y.-M. Chen et al., "Moving region segmentation from compressed video using global motion estimation and Markov random fields," <em>IEEE Trans. Multimedia</em>, vol. 13, no. 3, pp. 421-431, Jun. 2011. [<a href="https://ieeexplore.ieee.org/document/5733418" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      
+						</ul>
+					</span>
+				</div>
+				<!-- <a href="https://www.researchgate.net/project/Compressed-Vision" target="_blank" class="style3">Read more</a> -->   
+				</p>
+			</div>
+		</div>
+		
+		<div class="value-props row">
+			<div class="one-third column">
+				<img src="https://www.sfu.ca/~ibajic/images/pt_cloud_200.png" align="left">
+			</div>
+			<div class="two-thirds column" style="text-align: left">
+				<font size="4" color="black">Point clouds</font>
+				<br>
+				<p>Point clouds are sets of points in 3D space that describe the surface or shape of an object, and may carry additional attributes such as color. They were used for some time in computer graphics and animation industry, then 3D printing, and are now making their way towards mainstream through virtual/augmented reality and immersive media. Their irregular sampling makes their processing more challenging. 
+				<div class="popup" onclick="myPopupFunction_PC()">Click to see selected publications.
+					<span class="popuptext" id="myPopup_PC">
+						<ul>
+							<li>M. Ulhaq and I. V. Bajić, “Scalable human-machine point cloud compression,” <em>Proc. PCS</em>, Taichung, Taiwan, June 2024. [<a href="https://arxiv.org/abs/2402.12532" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>H. Naderi and I. V. Bajić, “Adversarial attacks and defenses on 3D point cloud classification: A survey,” <em>IEEE Access</em>,  vol. 11, pp. 144274-144295, Dec. 2023. [<a href="https://ieeexplore.ieee.org/document/10366256" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+							<li>M. Ulhaq and I. V. Bajić, “Learned point cloud compression for classification,” <em>Proc. IEEE MMSP</em>, Poitiers, France, Sept. 2023. [<a href="https://arxiv.org/abs/2308.05959" class="bodyText style3" target="_blank">arXiv</a>] </li>
+							<li>C. Dinesh et al., “Point cloud sampling via graph balancing and Gershgorin disc alignment,” <em>IEEE Trans. Pattern Analysis and Machine Intelligence</em>, vol. 45, no. 1, pp. 868-886, Jan. 2023. [<a href="https://ieeexplore.ieee.org/document/9681162" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2103.06153" class="bodyText style3" target="_blank">arXiv</a>]</li>
+							<li>C. Dinesh et al., “Point cloud video super-resolution via partial point coupling and graph smoothness,” <em>IEEE Trans. Image Processing</em>, vol. 31, pp. 4117-4132, Jun. 2022. [<a href="https://ieeexplore.ieee.org/document/9794927" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+					      	<li>C. Dinesh et al., “3D point cloud denoising via feature graph Laplacian regularization,” <em>IEEE Trans. Image Processing</em>, vol. 29, pp. 4143-4158, Dec. 2020. [<a href="https://ieeexplore.ieee.org/document/8976421" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+							<li>C. Dinesh et al., “Sampling of 3D point cloud via Gershgorin disc alignment,” <em>Proc. IEEE ICIP'20</em>, pp. 2736-2740, Abu Dhabi, UAE, Oct. 2020. [<a href="https://ieeexplore.ieee.org/document/9190731" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+							<li>C. Dinesh et al., “Super-resolution of 3D color point clouds via fast graph total variation,” <em>Proc. IEEE ICASSP'20</em>, pp. 1983-1987, Barcelona, Spain, May 2020. [<a href="https://ieeexplore.ieee.org/document/9053971" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+							<li>C. Dinesh et al., “3D point cloud color denoising using convex graph-signal smoothness priors,”  <i>Proc. IEEE MMSP'19</i>, pp. 1-6, Kuala Lumpur, Malaysia, Sep. 2019. [<a href="https://ieeexplore.ieee.org/document/8901695" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+							<li>C. Dinesh et al., “Adaptive nonrigid inpainting of 3D point cloud geometry,” <em>IEEE Signal Processing Letters</em>, vol. 25, no. 6, pp. 878-882, Jun. 2018. [<a href="https://www.researchgate.net/publication/324798026_Adaptive_Non-Rigid_Inpainting_of_3D_Point_Cloud_Geometry" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/324797887_code" class="bodyText style3" target="_blank">code</a>]</li>
+						</ul>
+					</span>
+				</div>
+				<!-- <a href="https://www.researchgate.net/project/Point-Clouds-2" target="_blank" class="style3">Read more</a> -->
+				</p>
+			</div>
+		</div>
+		
+<!--		<div class="value-props row">
+			<div class="one-third column">
+				<a href="https://www.researchgate.net/project/Sound-Fields" target="_blank" class="style3"><img src="images/sound_field.png" align="left"></a>
+			</div>
+			<div class="two-thirds column" style="text-align: left">
+				<font size="4" color="black">Sound fields</font>
+				<br>
+				<p>Sound fields are acoustic counterparts of 3D video. They are essential for a covincing sense of immersion in virtual and augmented reality. Our work in this area is on spatial sound field control in noisy environments, array element placement, array signal processing, as well as study and design of loudspeaker and microphone array patterns. <a href="https://www.researchgate.net/project/Sound-Fields" target="_blank" class="style3">Read more</a> 
+				</p>
+			</div>
+		</div>
+-->		
+		<div class="value-props row">
+			<div class="one-third column">
+				<img src="https://www.sfu.ca/~ibajic/images/comp_sust_logo_250.png" align="center">
+			</div>
+			<div class="two-thirds column" style="text-align: left">
+				<font size="4" color="black">Computational sustainability</font>
+				<br>
+				<p>Computational sustainability tries to balance the needs of the environment, the economy, and society to solve sustainability problems using computational tools, models and algorithms. We are particularly interested in solving climate change and energy challenges through the theme of conservation and habitual change. To this end, we work with both academic and industry partners to develop and commercialize our discoveries and solutions. <!-- <a href="http://compsust.fas.sfu.ca/" target="_blank" class="style3">Read more</a> -->
+				</p>
+			</div>
+		</div>
+		
+	  
+		<p>
+			<br>
+			<br>
+			<img src="https://www.sfu.ca/~ibajic/images/FASWJ20_15_296.jpg" width="360">
+			<br>
+			<br>
+		</p>
+		
+		<p><strong>Current group members:</strong> </p>
+		
+		<p>Research Associates: </p>
+		<ul class="student">
+			<li><a href="https://scholar.google.com/citations?hl=en&user=_s1NVT0AAAAJ" target="_blank" class="style3">Dr. Runyu Yang</a> (Post-Doctoral Fellow) </li>
+			<li>Dr. Heeji Han (Post-Doctoral Fellow)</li>
+			<li>Dr. Rémi Piau (Post-Doctoral Fellow)</li>			
+		</ul>
+		
+		
+		<p>Students: </p>
+		<ul class="student">
+			<li><a href="https://scholar.google.com/citations?user=ME8ERMMAAAAJ&hl=en" target="_blank" class="style3">Alon Harell</a> (Ph.D.)</li>
+			<li><a href="https://www.linkedin.com/in/adeandradeds" target="_blank" class="style3">Anderson de Andrade</a> (Ph.D.)</li>
+			<li><a href="https://www.linkedin.com/in/rashid-zamanshoar/" target="_blank" class="style3">Rashid Zamanshoar Heris</a> (Ph.D.)
+			<li><a href="https://www.linkedin.com/in/bardia-azizian-5062b8117/" target="_blank" class="style3">Bardia Azizian</a> (Ph.D.)</li>
+			<li>Qihan Xu (Ph.D.)</li>
+			<li><a href="https://masoudka.com/" target="_blank" class="style3">Masoud Khairi Atani</a> (M.A.Sc.)</li>
+			<li>Lester He (M.A.Sc.)</li>
+			
+			
+		</ul>
+		<!-- <p>Visitors: </p> 
+		<ul class="student"> -->
+			
+		<!-- </ul> -->
+
+		<p> <br></p>
+		<p><strong>Former group members:</strong></p>	
+		
+		<div class="value-props2 row"> 
+			<div class="one-half column" style="text-align: left">
+			<p>In industry:</p>
+			<ul class="student">
+			<li><a href="https://www.linkedin.com/in/hadi-hadizadeh/" target="_blank" class="style3">Hadi Hadizadeh</a>, Senior Applied Scientist at Amazon</li>
+			<!-- <li>S. Faegheh Yeganli</li> -->
+			<li><a href="https://www.linkedin.com/in/chenglinwu1995/" target="_blank" class="style3">Cheng-Lin Wu</a>, R&D Staff Engineer at Synopsys</li>
+			<li><a href="https://www.linkedin.com/in/timothywoinoski/" target="_blank" class="style3">Timothy Woinoski</a>, DevOps Software Developer with International Submarine Engineering (ISE)</li>
+			<li><a href="https://www.linkedin.com/in/korcan-uyanik-61880118a/?originalSubdomain=ca" target="_blank" class="style3">Korcan Uyanik</a></li>
+			<li><a href="https://www.sfu.ca/~mulhaq/" target="_blank" class="style3">Mateen Ulhaq</a>, Software Engineer at InterDigital</li>
+			<li><a href="https://www.linkedin.com/in/paige-rattenberry/" target="_blank" class="style3">Paige Rattenberry</a>, Software Engineer at Microsoft</li>
+			<li><a href="https://www.linkedin.com/in/saeed-ranjbar-alvar-6a010a29/?originalSubdomain=ca" target="_blank" class="style3">Saeed Ranjbar Alvar</a>, Senior AI Researcher at Huawei</li>
+			<li><a href="https://scholar.google.com/citations?user=Mh3g_IoAAAAJ&hl=en" target="_blank" class="style3">Hyomin Choi</a>, Senior Staff Engineer at InterDigital</li>
+			<li><a href="https://www.linkedin.com/in/takehiro-tanaka-871493163/." target="_blank" class="style3">Takehiro Tanaka</a>, Software Engineer at Fortinet</li>
+			<li><a href="https://www.linkedin.com/in/ashiv-hans-dhondea-meng-msc-eng-78b64453/" target="_blank" class="style3">Ashiv Hans Dhondea</a>, 3D Graphics Engineer at Niricson</li>
+			<li><a href="https://www.linkedin.com/in/robert-a-cohen/" target="_blank" class="style3">Robert Cohen</a>, Senior Compression Engineer at Unity Technologies</li>
+			<li><a href="https://www.linkedin.com/in/samantha-betts-a4566b219/" target="_blank" class="style3">Samantha Betts</a>, AI/Electronics Engineer at Nedieon</li>
+			<li><a href="https://scholar.google.ca/citations?user=BQAdQkAAAAAJ&hl=en&oi=sra" target="_blank" class="style3">Md. Zulfiquar Ali Bhotto</a>, Machine Learning Researcher at Healthcare Systems R &amp A</li>
+			<li><a href="https://www.linkedin.com/in/arlenefu/" target="_blank" class="style3">Jianglin (Arlene) Fu</a>, Intelligent Video Algorithm Researcher at SenseTime</li>
+			<li><a href="https://www.linkedin.com/in/elham-ideli-9698987a/" target="_blank" class="style3">Elham Ideli</a>, Machine Learning Engineer at Singular Software</li>
+			<li><a href="https://ca.linkedin.com/pub/mehdi-stapleton/42/861/291" target="_blank" class="style3">Mehdi Stapleton</a>, Machine Learning Researcher at Sanctuary AI</li>
+			<li><a href="https://www.linkedin.com/in/james-lin-84771778/" target="_blank" class="style3">James Lin</a>, Co-Founder of <a href="http://knowidea.ca/about-english.html#team" target="_blank" class="style3">Know Idea</a></li>
+			<li><a href="https://www.linkedin.com/in/hanieh-khalilian-828a1964" target="_blank" class="style3">Hanieh Khalilian</a>, Color Technology Engineer at <a href="http://www.kodak.com" target="_blank" class="style3">Kodak</a></li>
+			<li><a href="https://www.linkedin.com/in/manjurrashed" target="_blank" class="style3">Mohammad Manjur Rashed Khan</a>, Principal Software Engineer, Team Lead at <a href="http://www.broadcom.com" target="_blank" class="style3">Broadcom</a></li>
+			<li><a href="http://ca.linkedin.com/in/hkhatoonabadi" target="_blank" class="style3">Sayed Hossein Khatoonabadi</a>, Deep Learning Team Lead at <a href="https://www.pdftron.com/" target="_blank" class="style3">PDFTron</a></li>
+			<li>Victor Mateescu, Software Engineer at <a href="http://www.mdacorporation.com" target="_blank" class="style3">MDA</a></li>
+			<li><a href="https://www.linkedin.com/in/sssidhu" target="_blank" class="style3">Simranjit Sidhu</a>, Software Engineer at Amazon</li>
+			<li><a href="https://www.linkedin.com/in/simran-sarai-a2797710/" target="_blank" class="style3">Simran Sarai</a>, Senior Firmware Engineer at <a href="http://www.schneider-electric.ca/en/" target="_blank" class="style3">Schneider Electric</a></li>
+			<li><a href="https://www.researchgate.net/profile/Woong_Lim2" target="_blank" class="style3">Woong Lim</a>, Research Engineer at <a href="https://www.etri.re.kr/eng/main/main.etri" target="_blank" class="style3">ETRI</a>, Korea </li>
+			<li><a href="https://www.sfu.ca/dean-gradstudies/blog/year/2015/09/YueMengChen-Engineering.html" target="_blank" class="style3">Yue-Meng Chen</a>, Founder and CEO of <a href="http://www.hicling.com/" target="_blank" class="style3">HiCling</a></li>
+			<li><a href="http://ipsl.kw.ac.kr/xe/index.php?mid=Members_KyungYeonMin" target="_blank" class="style3">Kyung-Yeon Min</a>, LG Electronics, Korea</li>
+			<li><a href="https://www.researchgate.net/profile/Junghak_Nam" target="_blank" class="style3">Jung-Hak Nam</a>, LG Electronics, Korea</li>
+			<li><a href="https://www.linkedin.com/in/lokeshjindal15" target="_blank" class="style3">Lokesh Jindal</a>, Memory Architect at <a href="http://www.nvidia.com" target="_blank" class="style3">NVIDIA</a></li>
+			<li><a href="http://ca.linkedin.com/pub/shannon-ma/28/52b/5a5" target="_blank" class="style3">Xiaonan (Shannon) Ma</a>, Development Lead at <a href="http://www.aeroinfo.com/" target="_blank" class="style3">Boeing</a></li>
+			<li><a href="https://www.linkedin.com/in/mario-enriquez-a0106212/" target="_blank">Mario J. Enriquez</a>, R&amp;D Manager at Amway</li>
+			<li><a href="https://in.linkedin.com/in/vipul-mathur-9638032a" target="_blank" class="style3">Vipul Mathur</a>, Reliance Securities</li>
+			<li><a href="https://www.linkedin.com/in/mahtab-torki-8095469/" target="_blank" class="style3">Mahin Torki</a>, Software Engineer at Amazon</li>
+			<li><a href="https://www.linkedin.com/in/mohsen-ali-amiri-9a0bb15" target="_blank" class="style3">S. Mohsen Amiri</a>, Software Engineer at Postmates</li>
+			<li><a href="https://www.linkedin.com/in/myo-tun-08b5586/" target="_blank" class="style3">Myo Tun</a>, Software Engineering Technical Lead at Cisco</li>		
+			</ul>
+			</div>
+			
+			<div class="one-half column" style="text-align: left">
+			<p>In academia:</p>
+			<ul class="student">
+			<li><a href="https://www.linkedin.com/in/hanieh-naderi-74975673/?originalSubdomain=ir" target="_blank" class="style3">Hanieh Naderi</a>, Assistant Professor, University of Tehran, Iran</li>
+			<li><a href="https://scholar.google.com/citations?user=zo756ZgAAAAJ&hl=en&oi=ao" target="_blank" class="style3">Herath Gedara Chinthaka Pathum Dinesh</a>, Assistant Professor, Northeastern University, Vancouver</li>
+			<!-- <li><a href="https://www.linkedin.com/in/lior-bragilevsky-259b09143/" target="_blank" class="style3">Lior Bragilevsky</a>, Ph.D. student at the <a href="https://compsust.fas.sfu.ca/" target="_blank">Computational Sustainability Lab</a> @ SFU </li> -->
+			<li><a href="https://www.linkedin.com/in/yunus-khan-483b18156/" target="_blank" class="style3">Yunus Khan</a>, Data Scientist at the University of Regina</li>
+			<li><a href="http://www.makonin.com" target="_blank" class="style3">Stephen Makonin</a>, Adjunct Professor at <a href="https://www.sfu.ca/engineering/faculty-and-staff/faculty/adjunct-professors.html" target="_blank" >SFU</a></li>
+			<li><a href="https://sohail-bahmani.github.io/" target="_blank" class="style3">Sohail Bahmani</a>, Researcher at <a href="http://www.ece.gatech.edu/" target="_blank" class="style3">Georgia Tech</a></li>
+			<li><a href="https://www.cics.umass.edu/about/directory/ivan-lee" target="_blank" class="style3">Sunghoon Ivan Lee</a>, Associate Professor of CS at UMass Amherst</li>
+			<li>Zhengguang Xie, Assistant Professor at Nantong University, China</li>
+			<li>Weidang Zhang, Professor at Zhengzhou University, China</li>
+			<li><a href="https://www.psych.ox.ac.uk/team/maxime-taquet" target="_blank" class="style3">Maxime Taquet</a>, Associate Professor at Oxford University</li>
+			</ul>
+			</div>
+			
+		</div>
+		
+		<p><strong>Former visitors:</strong> </p>
+		<ul class="student">
+			<li><a href="https://scholar.google.com/citations?user=O96VgZsAAAAJ&hl=en" target="_blank" class="style3">Prof. Shibai Yin</a>, Southwestern University of Finance and Economics, China</li>
+			<li>Jihong Lee, Kwangwoon University, Korea</li>
+			<li>ChoHee Kim, Kwangwoon University, Korea</li>
+			<li>Dongyeon Shin, Kwangwoon University, Korea</li>
+			<li>Choongseop Lee, Kwangwoon University, Korea</li>
+			<li>Dr. Marijana Ćosović, University of East Sarajevo, Bosnia and Herzegovina</li>
+			<li><a href="https://www.linkedin.com/in/hanieh-naderi-74975673/" target="_blank" class="style3">Hanieh Naderi</a>, Sharif University of Technology, Iran (2022)
+			<li>Mai Kimura, Tottori University, Japan (2020)</li>
+			<li>Prof. Yanshan Xiao, China Three Gorges University (2018-2019)</li>
+			<li><a href="https://github.com/harshanavkis" target="_blank" >Harshavardhan Unnibhavi</a> (MITACS Globalink Intern)</li>
+			<li>Prof. Yingchun Wu, Taiyuan University of Science and Technology (2018-2019)</li>
+			<li>Shikha Singh, IIIT Delhi (2018)</li>
+			<li><a href="https://sites.google.com/a/iiitd.ac.in/megha-gupta/" target="_blank" class="style3">Megha Gaur</a>, IIIT Delhi (2017-2018)</li>
+			<li><a href="http://ihome.ust.hk/~leoman/" target="_blank" class="style3">Pengfei Wan</a>, HKUST (2013)</li>
+			<li><a href="https://www.eecs.yorku.ca/~genec/index.html" target="_blank" class="style3">Prof. Gene Cheung</a>, York University, Canada (2012)</li>
+			<li>Yunlong Feng, National Institute of Informatics, Japan (2012)</li>
+			<li><a href="http://ipsl.kw.ac.kr/xe/index.php?mid=Members_DongGyuSim" target="_blank" class="style3">Prof. Donggyu Sim</a>, Kwangwoon University, Korea (2011-2012)</li>
+			<li><a href="http://dance.arts.uci.edu/john-crawford" target="_blank" class="style3">Prof. John Crawford</a>, UC Irvine (2008)</li>
+		</ul>
+		
+		<p> <br></p>
+		<p><strong>Students' success:</strong> </p>
+		<ul class="student">
+			<li>Runyu Yang</li>
+			<ul>
+				<li><a href="https://www.sfu.ca/~ibajic/images/Runyu-Poster-Certificate-IVCCDS2025.jpg" target="_blank" class="style3">IVCCDS 2025 Research Poseter Competition Award - 1st place</a> (2025)</li>
+			</ul>
+			<li>Mateen Ulhaq</li>
+			<ul>
+				<li>Top 5% paper at <a href="http://2024.ieeeicip.org/" target="_blank" class="style3">ICIP</a> (2024)</li>
+				<li>People's Choice Award at SFU-FAS 3MT competition (2024)</li>
+			</ul>
+			<li>Rashid Zamanshoar Heris</li>
+			<ul>
+				<li><a href="https://www.sfu.ca/~ibajic/images/Rashid-Poster-Certificate-IVCCDS2025.jpg" target="_blank" class="style3">IVCCDS 2025 Research Poseter Competition Award - 2nd place</a> (2025)</li>
+				<li><a href="https://www.sfu.ca/~ibajic/images/2023-MSATC-Best_Paper_Award_for_ISCAS.png" target="_blank" class="style3">IEEE MSA-TC Best Paper Award</a> (2023)</li>
+			</ul>
+			<li>Zahra Hafezi Kafshgari and Chamani Shiranthika</li>
+			<ul>
+				<li><a href="https://www.sfu.ca/~ibajic/pubs/ISBI_2023_AWARD_WINNERS.pdf" target="_blank" class="style3">IEEE ISBI Best Paper Runner-up</a> (2023)</li>
+			</ul>
+			<li>Anderson de Andrade</li>
+			<ul>
+				<li>NeurIPS Top Reviewer (2026)</li>
+				<li>NSERC CGS-D Doctoral Scholarship (2023)</li>
+			</ul>
+			<li>Paige Rattenberry</li>
+			<ul>
+				<li>Part of the <a href="https://www.sfu.ca/fas/news-and-outreach/years/2022/engineering-students-create-technology-to-optimize-brace-design-scoliosis.html" target="_blank" class="style3">ICAMES 2022 winning team</a></li>
+			</ul>
+			<!-- <li>Takehiro Tanaka</li>
+			<ul>
+				<li>B.A.Sc. thesis defended with distinction (2021)</li>
+			</ul>
+			<li>Tim Woinoski</li>
+			<ul>
+				<li>B.A.Sc. thesis defended with distinction (2020)</li>
+			</ul>
+			<li>Mateen Ulhaq</li>
+			<ul>
+				<li>B.A.Sc. thesis defended with distinction (2020)</li>
+			</ul>
+			<li>Arlene Fu</li>
+			<ul>
+				<li>M.A.Sc. thesis defended with distinction (2020)</li>
+			</ul>
+			<li>Elham Ideli</li>
+			<ul>
+				<li>M.A.Sc. thesis defended with distinction (2019)</li>
+			</ul> -->
+			
+			<li>Herath Gedara Chinthaka Pathum Dinesh</li>
+			<ul>
+				<li><a href="https://www.sfu.ca/gradstudies/life-community/news-events/news/2022/graduate-convocation-medalists/dinesh-governor-general-medal.html" target="_blank" class="style3">Governor General's Gold Medal</a> (2022)</li>
+				<li>Ph.D. dissertation defended with distinction (2021)</li>
+				<li>Spotlight Paper (top 10%) at <a href="http://2019.ieeeicip.org/" target="_blank" class="style3">ICIP</a> (2019)</li>
+				<li>IEEE SPS Student Travel Grant for <a href="http://2019.ieeeicip.org/" target="_blank" class="style3">ICIP</a> (2019)</li>
+			</ul>
+			
+			<li>Alon Harell</li>
+			<ul>
+				<li>Inaugural IEEE SPS Ph.D. Scholarship (2023)</li>
+				<li>SIGMM Student Travel Award to attend ACM Multimedia (2022)</li>
+				<li>Winner of the <a href="https://www.stathletes.com/big-data-cup/" target="_blank" class="style3">Big Data Cup</a> (2022)</li>
+				<li>NSERC Postgraduate Scholarship - Doctoral (2020)</li>
+				<li>British Columbia Graduate Scholarship (2020)</li>
+				<li>NSERC Alexender Graham Bell Canada Graduate Scholarship - Master's (2019)</li>
+			</ul>
+			
+			<li>Saeed Ranjbar Alvar</li>
+			<ul>
+				<li>Ph.D. dissertation defended with distinction (2022)</li>
+				<li><a href="https://ieeexplore.ieee.org/document/9084373" target="_blank" class="style3">Special Report</a> on HEVC-domain visual analytics, IEEE Signal Processing Magazine (2020)</li>
+				<li><a href="https://www.sfu.ca/~ibajic/images/2019_ICIP_BestStudentPaper.png" target="_blank" class="style3">Best Student Paper Award</a> at <a href="http://2019.ieeeicip.org/" target="_blank" class="style3">ICIP</a> (2019)</li>
+				<li>IEEE SPS Student Travel Grant for <a href="http://2019.ieeeicip.org/" target="_blank" class="style3">ICIP</a> (2019)</li>
+				<li><a href="https://www.sfu.ca/fas/news-and-outreach/years/2019/sfu-students-artificial-intelligence-solution-shields-video-voyeurs.html" target="_blank" class="style3">News article</a> at the SFU news website (2019)</li>
+				<li>People's Choice Award at SFU-FAS 3MT competition (2019)</li>
+			</ul>
+			
+			<li>Lior Bragilevsky</li>
+			<ul>
+				<li>British Columbia Graduate Scholarship (2020)</li>
+				<li>NSERC Alexender Graham Bell Canada Graduate Scholarship - Master's (2018)</li>
+			</ul>
+			
+			<li>Hyomin Choi</li>
+			<ul>
+				<li><a href="https://www.sfu.ca/gradstudies/life-community/news-events/news/2023/graduate-convocation-medalists/hyomin-choi-governor-general-medal.html" target="_blank" class="style3">Governor General's Gold Medal</a> (2023)</li>
+				<li><a href="https://ieee-cas.org/paper-award/outstanding-paper-awards/transactions-circuits-and-systems-video-technology-tcsvt#recipients" target="_blank" class="style3">IEEE TCSVT Best Paper Award</a> (2023)</li>
+				<li><a href="https://www.sfu.ca/~ibajic/images/2022_MMSP_BestPaperHonMention.png" target="_blank" class="style3">Best Paper - Honorable Mention Award</a> at IEEE MMSP (2022)</li>
+				<li><a href="https://signalprocessingsociety.org/publications-resources/ieee-transactions-image-processing/affine-transformation-based-deep-frame" target="_blank" class="style3">IEEE Trans. Image Processing Featured Article</a> vol. 30 (2021)</li>
+				<li><a href="https://www.asilomarsscconf.org/webpage/asil20/StudentPaperAnnouncement2020.pdf" target="_blank" class="style3">Student Paper Contest Finalist</a> at <a href="https://www.asilomarsscconf.org/" target="_blank" class="style3">Asilomar Conf. Signals, Systems, and Computers</a> (2020)</li>
+				<li><a href="https://www.2020.ieeeicme.org/www.2020.ieeeicme.org/index.php/awards/index.html" target="_blank" class="style3">Outstanding Reviewer Award</a> at IEEE <a href="https://www.2020.ieeeicme.org/" target="_blank" class="style3">ICME</a> (2020)</li>
+				<li><a href="https://ieeexplore.ieee.org/document/9084373" target="_blank" class="style3">Special Report</a> on HEVC-domain visual analytics, IEEE Signal Processing Magazine (2020)</li>
+				<li><a href="https://www.sfu.ca/fas/news-and-outreach/years/2019/sfu-students-artificial-intelligence-solution-shields-video-voyeurs.html" target="_blank" class="style3">News article</a> at the SFU news website (2019)</li>
+				<li>IEEE SPS Student Travel Grant for <a href="https://2018.ieeeicip.org/" target="_blank" class="style3">ICIP</a> (2018)</li>
+				<li>Vanier Canada Graduate Scholarship (2017)</li>
+			</ul>
+			
+			<li>Hanieh Khalilian</li>
+			<ul>
+				<li>Ph.D. dissertation defended with distinction (2016)</li>
+				<li><a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7518757" target="_blank" class="style3">Front cover</a> of the July/August issue of <em>IEEE/ACM Trans. Audio, Speech, and Language Processing</em> (2016)</li>
+				<li>IEEE <a href="http://mlsp2016.conwiz.dk/home.htm" target="_blank" class="style3">MLSP 2016</a> Student Travel Grant (2016)</li>
+				<li>IEEE SPS Student Travel Grant for <a href="http://icassp2015.org/" target="_blank" class="style3">ICASSP</a> (2015)</li>
+			</ul>
+			
+			<li>Sayed Hossein Khatoonabadi</li>
+			<ul>
+				<li>Podium presentation at <a href="http://www.pamitc.org/cvpr15/program.php" target="_blank" class="style3">CVPR'15</a> - top 3.3% of papers (2015)</li>
+				<li>Audience Award at the ENSC Graduate Student Seminar (2015)</li>
+			</ul>
+			
+			<li>Mehdi Stapleton</li>
+			<ul>
+				<li>NSERC Postgraduate Scholarship - Doctoral (2018)</li>
+				<li>M.A.Sc. thesis defended with distinction (2016)</li>
+				<li><a href="http://www.nserc-crsng.gc.ca/ase-oro/Details-Detailles_eng.asp?id=559499" target="_blank" class="style3">NSERC Alexender Graham Bell Canada Graduate Scholarship - Master's</a> (2014)</li>
+			</ul>
+			
+			<li>Chun Qian</li>
+			<ul>
+				<li>Best Paper Finalist at ICME 2013</li>
+			</ul>
+			
+			<li><a href="http://profile.qiet.ac.ir/hadizadeh/?lang=en" target="_blank" class="style3">Hadi Hadizadeh</a></li>
+			<ul>
+				<li><a href="http://www.sfu.ca/engineering/news/archives/2012/Hadi-Hadizadeh.html" target="_blank" class="style3">News article</a> at the SFU ENSC website (2012)</li>
+				<li>Best Paper Runner-up Award at ICME 2012</li>
+				<li>Student Travel Award for ICME 2012</li>
+				<li>SFU Sustainability Network Award for Excellence in Research on Sustainability - Graduate Student Category (2012)</li>
+				<li>SFU Sustainability Festival Graduate Student Poster Award (2011)</li>
+			</ul>
+			
+			<li>Yue-Meng Chen</li>
+			<ul>
+				<li><a href="https://www.sfu.ca/dean-gradstudies/blog/year/2015/09/YueMengChen-Engineering.html" target="_blank" class="style3">News article</a> at the SFU DGS website (2015)</li>
+				<li><a href="http://www.nserc-crsng.gc.ca/ase-oro/Details-Detailles_eng.asp?id=464988" target="_blank" class="style3">NSERC Alexender Graham Bell Canada Graduate Scholarship - Doctoral</a> (2010)</li>
+			</ul>
+			
+			<li>Xiaonan Ma</li>
+			<ul>
+				<li>Finalist in the 2009 BCNET Broadband Innovation Challenge (2009)</li>
+			</ul>
+			
+			<li><a href="https://www.cics.umass.edu/about/directory/ivan-lee" target="_blank" class="style3">Sunghoon Ivan Lee</a></li>
+			<ul>
+				<li><a href="http://www.sfu.ca/engineering/stories/alumni-stories/sunghoon-lee.html" target="_blank" class="style3">Alumnus story</a> at the SFU ENSC website (2015)</li>
+			</ul>	
+			
+		</ul>
+				
+	</div>
+	
+	
+	<!-- Publications -->
+	<div class="docs-section" id="publications">
+		<h6 class="docs-header">Selected talks</h6>
+		<ul class="preprint">
+			<li>I. V. Bajić, “Visual coding for humans and machines,” keynote at IEEE/CVF WACV 2024 Workshop on Quality in Computer Vision and Generative AI. [<a href="https://sigport.org/documents/visual-coding-humans-and-machines-0" target=_blank>SigPort</a>]</li>
+			<li>I. V. Bajić, “Visual coding for humans and machines,” keynote at IEEE ICASSP 2023 HMM-QoE. [<a href="https://sigport.org/documents/visual-coding-humans-and-machines" target=_blank>SigPort</a>]</li>
+			<li>I. V. Bajić, “Multi-task image and video compression,” tutorial at IEEE ICIP 2022. [<a href="https://sigport.org/documents/multi-task-image-and-video-compression" target=_blank>SigPort</a>]</li>
+			<li>I. V. Bajić, “Edge-cloud collaborative multimedia analysis,” tutorial at IEEE ICME 2022. [<a href="https://sigport.org/documents/edge-cloud-collaborative-multimedia-analysis" target=_blank>SigPort</a>]</li>
+		</ul>
+		<p><br> </p>
+		
+		<!--
+		<h6 class="docs-header">Selected preprints</h6>
+		<ul class="preprint">
+			
+		</ul>
+		<p><br> </p>
+		-->
+		
+	    <h6 class="docs-header">Selected publications</h6>
+
+		<p><strong>2027</strong> </p>
+		<!--<ul class="journal">
+			<li>Y. Liu, S. Yin, and I. V. Bajić, "Multi-scale implicit diffusion model with high-frequency uncertainty guidance and global structure consistency," <em>Applied Soft Computing</em>, vol. 188, article no. 114135, 2026. [<a href="https://doi.org/10.1016/j.asoc.2025.114315" class="bodyText style3" target="_blank">DOI</a>]</li>
+		</ul>
+	-->
+		<ul class="conference">
+			<li>A. Harell and I. V. Bajić, “Compression for which machine? On the effects of downstream task-models on learned compression,” to be presented at <em>DCC</em> 2027, Snowbird, UT, USA, Mar. 2027. [<a href="https://arxiv.org/abs/2612.02881" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/picagrad/CFM-Model-Zoo" class="bodyText style3" target="_blank">GitHub</a>]</li>
+		</ul>
+		
+		<p><strong>2026</strong> </p>
+		<ul class="journal">
+			<li>Y. Liu, S. Yin, and I. V. Bajić, "Multi-scale implicit diffusion model with high-frequency uncertainty guidance and global structure consistency," <em>Applied Soft Computing</em>, vol. 188, article no. 114135, 2026. [<a href="https://doi.org/10.1016/j.asoc.2025.114315" class="bodyText style3" target="_blank">DOI</a>]</li>
+			<li>H. Naderi, C. Dinesh, I. V. Bajić, and S. Kasaei, "Toward leveraging intrinsic point cloud features in 3D adversarial attacks," <em>PLOS One</em>, vol. 21, no. 4, article no. e0344574, 2026. [<a href="https://doi.org/10.1371/journal.pone.0344574" class="bodyText style3" target="_blank">DOI</a>]</li>
+		</ul>
+		<ul class="conference">
+			<li>R. Yang and I. V. Bajić, “Bit allocation transfer for perceptual quality enhancement of traditional video codecs,” <em>IEEE MMSP</em>, Istanbul, Türkiye, Sep. 2026. [<a href="https://arxiv.org/abs/2608.07799" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>Q. Xu and I. V. Bajić, “Differentiable proxy learning for adaptive quantization control in H. 264 video coding,” <em>IEEE MIPR</em>, Bangkok, Thailand, Aug. 2026. [<a href="https://arxiv.org/abs/2607.10478" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>B. Azizian and I. V. Bajić, “Prompt-guided prefiltering for VLM image compression,” <em>IEEE ICME</em>, Bangkok, Thailand, Jul. 2026. [<a href="https://arxiv.org/abs/2604.00314" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/bardia-az/pgp-vlm-compression" class="bodyText style3" target="_blank">GitHub</a>]</li>
+			<li>A. de Andrade, A. Harell, and I. V. Bajić, “Lossy common information in a learnable Gray-Wyner network,” <em>ICLR</em> 2026, Rio de Janeiro, Brazil, Apr. 2026. [<a href="https://arxiv.org/abs/2601.21424" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/adeandrade/research/tree/main/projects/common-information" class="bodyText style3" target="_blank">GitHub</a>]</li>
+		</ul>
+		
+		<p><strong>2025</strong> </p>
+		<ul class="journal">
+			<li>A. Harell, Y. Foroutan, N. Ahuja, P. Datta, B. Kanzariya, V. S. Somayazulu, O. Tickoo, A. de Andrade, and I. V. Bajić, “Rate-distortion theory in coding for machines and its application,” <em>IEEE Trans. Pattern Analysis and Machine Intelligence</em>, vol. 47, no. 7, pp. 5501-5519, July 2025. [<a href="https://ieeexplore.ieee.org/document/10912768" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2305.17295" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>C. Dinesh, G. Cheung, S. Bagheri, and I. V. Bajić, "Efficient signed graph sampling via balancing & Gershgorin disc perfect alignment," <em>IEEE Trans. Pattern Analysis and Machine Intelligence</em>, vol. 47, no. 4, pp. 2330-2348, April 2025. [<a href="https://ieeexplore.ieee.org/document/10818598" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2208.08726" class="bodyText style3" target="_blank">arXiv</a>]</li>
+		</ul>
+		
+		<ul class="conference">
+			<li>R. Yang and I. V. Bajić, "Bit allocation transfer for perceptual quality enhancement of VVC intra coding," <em>Proc. Picture Coding Symposium</em>, Aachen, Germany, Dec. 2025. [<a href="https://arxiv.org/abs/2510.10970" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>M. Khairi Atani, A. Harell, H. Choi, R. Yang, F. Racapé, and I. V. Bajić, "How universal are SAM2 features?" <em>Proc. Picture Coding Symposium</em>, Aachen, Germany, Dec. 2025.[<a href="https://arxiv.org/abs/2510.17051" class="bodyText style3" target="_blank">arXiv</a>]</li>			
+			<li>C.-L. Wu, H. Choi, and I. V. Bajić, "Semantics-guided genrative image compression," <em>Proc. IEEE ICIP</em>, pp. 1324-1329, Anchorage, AK, USA, Sep. 2025. [<a href="https://ieeexplore.ieee.org/document/11084711" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2505.24015" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/CrashedBboy/SGGIC" class="bodyText style3" target="_blank">GitHub</a>]</li>
+			<li>I. V. Bajić, "Rate-accuracy bounds in visual coding for machines," <em>Proc. IEEE MIPR</em>, pp. 193-199, San Jose, CA, USA, Aug. 2025. [<a href="https://ieeexplore.ieee.org/document/11225929" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2505.14980" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>C. Shiranthika, H. Hadizadeh, P. Saeedi, and I. V. Bajić, "SplitFedZip: Learned compression for data transfer reduction in split-federated learning," <em>AAAI FLUID Workshop</em>, Mar. 2025. [<a href="https://arxiv.org/abs/2412.17150" class="bodyText style3" target="_blank">arXiv</a>]</li>
+		</ul>
+		
+		<p><strong>2024</strong> </p>
+		<ul class="journal">
+			<li>C. Shiranthika, H. Hadizadeh, P. Saeedi, and I. V. Bajić, "Adaptive asynchronous split federated learning for medical image segmentation," <em>IEEE Access</em>, vol. 12, pp. 182496-182515, 2024. [<a href="https://ieeexplore.ieee.org/document/10776986" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>H. Hadizadeh and I. V. Bajić, “Learned scalable video coding for humans and machines,” <em>EURASIP J. Image and Video Processing</em>, vol. 2024, article no. 41, Special Issue on Visual Coding for Humans and Machines, Nov. 2024. [<a href="https://doi.org/10.1186/s13640-024-00657-w" class="bodyText style3" target="_blank">DOI</a>] [<a href="https://arxiv.org/abs/2307.08978" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/hadipardis/svc" class="bodyText style3" target="_blank">GitHub</a>]</li>
+			<li>B. Azizian and I. V. Bajić, “Privacy preserving autoencoder for collaborative object detection,” <em>IEEE Trans. Image Processing</em>, vol. 33, pp. 4937-4951, Oct. 2024. [<a href="https://ieeexplore.ieee.org/document/10667003" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2402.18864" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/bardia-az/ppa-code" class="bodyText style3" target="_blank">GitHub</a>]</li>
+		</ul>
+		<ul class="conference">
+			<li>M. Ulhaq and I. V. Bajić, “Learned compression of encoding distributions,” <em>Proc. IEEE ICIP</em>, pp. 3716-3722, Abu Dhabi, UAE, Oct. 2024. [<a href="https://arxiv.org/abs/2406.13059" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://ieeexplore.ieee.org/document/10648249" class="bodyText style3" target="_blank">IEEEXplore</a>] (<b>Top 5% Paper</b>)</li>
+			<li>H. Hadizadeh and I. V. Bajić, “Learned multimodal compression for autonomous driving,” <em>Proc. IEEE MMSP</em>, Purdue University, IN, USA, Oct. 2024. [<a href="https://arxiv.org/abs/2408.08211" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://ieeexplore.ieee.org/document/10743791" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>H. Hadizadeh, S. F. Yeganli, B. Rashidi, and I. V. Bajić, “Mutual information analysis in multimodal learning systems,” <em>Proc. IEEE MIPR</em>, pp. 390-395, San Jose, CA, USA August 2024. [<a href="https://arxiv.org/abs/2405.12456" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://ieeexplore.ieee.org/document/10707815" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+			<li>A. de Andrade and I. V. Bajić, “Towards task-compatible compressible representations,” <em>Proc. IEEE ICME Workshop on Coding for Machines</em>, Niagara Falls, Canada, July 2024. [<a href="https://arxiv.org/abs/2405.10244" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://ieeexplore.ieee.org/document/10645459" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://github.com/adeandrade/research/tree/main/projects/compatible-representations" class="bodyText style3" target="_blank">GitHub</a>]</li>
+			<li>S. R. Alvar and I. V. Bajić, “Compressive feature selection for remote visual multi-task inference,” <em>Proc. IEEE ICME Workshop on Coding for Machines</em>, Niagara Falls, Canada, July 2024. [<a href="https://arxiv.org/abs/2405.09077" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://ieeexplore.ieee.org/document/10645414" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>M. Ulhaq and I. V. Bajić, “Scalable human-machine point cloud compression,” <em>Proc. Picture Coding Symposium</em>, Taichung, Taiwan, June 2024. [<a href="https://arxiv.org/abs/2402.12532" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://ieeexplore.ieee.org/document/10566441" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		</ul>
+		
+		<p><strong>2023</strong> </p>
+		<ul class="journal">
+			<li>H. Naderi and I. V. Bajić, “Adversarial attacks and defenses on 3D point cloud classification: A survey,” <em>IEEE Access</em>,  vol. 11, pp. 144274-144295, Dec. 2023. [<a href="https://ieeexplore.ieee.org/document/10366256" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>I. V. Bajić, M. Mrak, F. Dufaux, E. Magli and T. Chen, “Multimedia Signal Processing: A History of the Multimedia Signal Processing Technical Committee,” <em>IEEE Signal Processing Magazine</em>, vol. 40, no. 4, pp. 72-79, Jun. 2023. [<a href="https://ieeexplore.ieee.org/document/10144730" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>C. Shiranthika, P. Saeedi, and I. V. Bajić, “Decentralized learning in healthcare: A review of emerging techniques,” <em>IEEE Access</em>, vol. 11, pp. 54188-54209, Jun. 2023. [<a href="https://ieeexplore.ieee.org/document/10141615" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>C. Dinesh, G. Cheung, and I. V. Bajić, “Point cloud sampling via graph balancing and Gershgorin disc alignment,” <em>IEEE Trans. Pattern Analysis and Machine Intelligence</em>, vol. 45, no. 1, pp. 868-886, Jan. 2023. [<a href="https://ieeexplore.ieee.org/document/9681162" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2103.06153" class="bodyText style3" target="_blank">arXiv</a>]</li>
+		</ul>
+		<ul class="conference">
+			<li>C. Shiranthika, Z. Hafezi Kafshgari, P. Saeedi, and I. V. Bajić, “SplitFed resilience to packet loss: Where to split, that is the question,” <em>Proc. MICCAI Workshop on Distributed, Collaborative and Federated Learning</em>, Vancouver, BC, Canada, Oct. 2023. [<a href="https://arxiv.org/abs/2307.13851" class="bodyText style3" target="_blank">arXiv</a>] (<b>Spotlight Paper</b>) </li>
+			<li>Y. Foroutan, A. Harell, A. de Andrade, and I. V. Bajić, “Base layer efficiency in scalable human-machine coding,” <em>Proc. IEEE ICIP</em>, Kuala Lumpur, Malaysia, Oct. 2023. [<a href="https://arxiv.org/abs/2307.02430" class="bodyText style3" target="_blank">arXiv</a>] </li>
+			<li>K. Uyanik, S. F. Yeganli, and I. V. Bajić, “Grad-FEC: Unequal loss protection of deep features in collaborative intelligence,” <em>Proc. IEEE ICIP</em>, Kuala Lumpur, Malaysia, Oct. 2023. [<a href="https://arxiv.org/abs/2307.01846" class="bodyText style3" target="_blank">arXiv</a>] </li>
+			<li>M. Ulhaq and I. V. Bajić, “Learned point cloud compression for classification,” <em>Proc. IEEE MMSP</em>, Poitiers, France, Sept. 2023. [<a href="https://ieeexplore.ieee.org/document/10337709" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2308.05959" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/multimedialabsfu/learned-point-cloud-compression-for-classification" class="bodyText style3" target="_blank">GitHub</a>] </li>
+			<li>A. de Andrade, A. Harell, Y. Foroutan, and I. V. Bajić, “Conditional and residual methods in scalable coding for humans and machines,” <em>Proc. IEEE ICME Workshop on Coding for Machines</em>, Brisbane, Australia, Jul. 2023. [<a href="https://ieeexplore.ieee.org/document/10222456" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2305.02562" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/adeandrade/research/tree/main/projects/conditional-residual" class="bodyText style3" target="_blank">GitHub</a>] </li>
+			<li>A. Harell, Y. Foroutan, and I. V. Bajić, “VVC+M: Plug and play scalable image coding for humans and machines,” <em>Proc. IEEE ICME Workshop on Coding for Machines</em>, Brisbane, Australia, Jul. 2023. [<a href="https://ieeexplore.ieee.org/document/10222865" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2305.10453" class="bodyText style3" target="_blank">arXiv</a>] </li>
+			<li>H. Hadizadeh and I. V. Bajić, “LCCM-VC: Learned conditional coding modes for video compression,” <em>Proc. IEEE ICASSP Workshop on Humans, Machines and Multimedia - Quality of Experience and Beyond</em>, Rhodes Island, Greece, Jun. 2023.  [<a href="https://ieeexplore.ieee.org/document/10193481" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/pdf/2210.15883.pdf" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/hadihdz/lccm_vc" class="bodyText style3" target="_blank">GitHub</a>]</li>
+			<li>Z. Hafezi Kafshgari, I. V. Bajić and P. Saeedi, “Smart split-federated learning over noisy channels for embryo image segmentation,” <em>Proc. IEEE ICASSP</em>, Rhodes Island, Greece, Jun. 2023. [<a href="https://ieeexplore.ieee.org/document/10095067" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>R. Zamanshoar Heris and I. V. Bajić, “Multi-task learning for screen content image coding,” <em>Proc. IEEE ISCAS</em>, Monterey, CA, USA, May 2023. [<a href="https://ieeexplore.ieee.org/document/10182105" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2302.02014" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/SFU-Multimedia-Lab/MLSCIC" class="bodyText style3" target="_blank">GitHub</a>] (<b>IEEE MSA-TC Best Paper Award</b>) </li>
+			<li>Z. Hafezi Kafshgari, C. Shiranthika, P. Saeedi, and I. V. Bajić, “Quality-adaptive split-federated learning for segmenting medical images with inaccurate annotations,” <em>Proc. IEEE ISBI</em>, Cartagena de Indias, Colombia, Apr. 2023. [<a href="https://ieeexplore.ieee.org/document/10230484" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="http://arxiv.org/abs/2304.14976" class="bodyText style3" target="_blank">arXiv</a>] (<b>Best Paper Runner-up</b>)</li>
+		</ul>
+		<p><strong>2022</strong> </p>
+		<ul class="journal">
+			<li>N. Shlezinger and I. V. Bajić, “Collaborative inference for AI-Empowered IoT devices,” <em>IEEE Internet of Things Magazine</em>, vol. 5, no. 4, pp. 92-98, Dec. 2022. [<a href="https://ieeexplore.ieee.org/document/10012474" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2207.11664" class="bodyText style3" target="_blank">arXiv</a>] </li>
+			<li>S. R. Alvar, M. Ulhaq, H. Choi, and I. V. Bajić, “Joint image compression and denoising via latent-space scalability,” <em>Front. Signal Process.</em>, Sec. Image Processing, Sep. 2022. [<a href="https://doi.org/10.3389/frsip.2022.932873" class="bodyText style3" target="_blank">DOI</a>]  <!-- (Inaugural paper for the Research Topic on “Deep-Learning Based Image Enhancement and Compression”) --></li>
+			<li>H. Choi and I. V. Bajić, “Scalable image coding for humans and machines,” <em>IEEE Trans. Image Processing</em>, vol. 31, pp. 2739-2754, Mar. 2022. [<a href="https://ieeexplore.ieee.org/document/9741390" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2107.08373" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/InterDigitalInc/CompressAI-Vision/blob/main/compressai_vision/codecs/sic_sfu2022.py" class="bodyText style3" target="_blank">GitHub</a>] </li> 
+			<li>C. Dinesh, G. Cheung, and I. V. Bajić, “Point cloud video super-resolution via partial point coupling and graph smoothness,” <em>IEEE Trans. Image Processing</em>, vol. 31, pp. 4117-4132, Jun. 2022. [<a href="https://ieeexplore.ieee.org/document/9794927" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>T. Tanaka, H. Choi, and I. V. Bajić, “Updating a dataset of labelled objects on raw video sequences with unique object IDs,” <em>Data in Brief</em>, vol. 41, article no. 107892, Apr. 2022. [<a href="https://doi.org/10.1016/j.dib.2022.107892" class="bodyText style3" target="_blank">DOI</a>] </li>
+		</ul>
+		<ul class="conference">
+			<li>B. Azizian and I. V. Bajić, “Privacy-preserving feature coding for machines,” <em>Proc. Picture Coding Symposium</em>, San Jose, CA, USA, Dec. 2022. [<a href="https://ieeexplore.ieee.org/document/10018066" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2210.00727" class="bodyText style3" target="_blank">arXiv</a>] </li>
+			<li>A. Harell, A. de Andrade, and I. V. Bajić, “Rate-distortion in image coding for machines,” <em>Proc. Picture Coding Symposium</em>, San Jose, CA, USA, Dec. 2022. [<a href="https://ieeexplore.ieee.org/document/10018035" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2209.11694" class="bodyText style3" target="_blank">arXiv</a>] </li>
+			<li>H. Choi and I. V. Bajić, “Scalable video coding for humans and machines,” <em>Proc. IEEE MMSP'22</em>, Shanghai, China, Sep. 2022. [<a href="https://ieeexplore.ieee.org/document/9949576" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2208.02512" class="bodyText style3" target="_blank">arXiv</a>] (<b>Best Paper - Honorable Mention</b>) </li>
+			<li>S. R. Alvar, K. Uyanik, and I. V. Bajić, “License plate privacy in collaborative visual analysis of traffic scenes,” <em>Proc. IEEE MIPR'22</em>, Aug. 2022. [<a href="https://ieeexplore.ieee.org/document/9874493" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2205.01724" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>T. Tanaka, A. Harell, and I. V. Bajić, “Does video compression impact tracking accuracy?” <em>Proc. IEEE ISCAS'22</em>, pp. 1517-1521, May-June 2022. [<a href="https://ieeexplore.ieee.org/document/9937612" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2202.00892" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>C. Dinesh, S. Bagheri, G. Cheung, and I. V. Bajić, “Linear-time sampling on signed graphs via Gershgorin disc perfect alignment,” <em>Proc. IEEE ICASSP'22</em>, pp. 5942-5946, May 2022. [<a href="https://ieeexplore.ieee.org/document/9746424" class="bodyText style3" target="_blank">IEEEXplore</a>] (<b>SPS Travel Grant</b>)</li> 
+		</ul>
+		<p><strong>2021</strong> </p>
+		<ul class="journal">
+			<li>R. A. Cohen, H. Choi, and I. V. Bajić, “Lightweight compression of intermediate neural network features for collaborative intelligence,” <em>IEEE Open J. Circuits Syst.</em>, vol. 2, pp. 350-362, May 2021. (Special Section on IEEE ICME 2020) [<a href="https://ieeexplore.ieee.org/document/9430648" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2105.07102" class="bodyText style3" target="_blank">arXiv</a>] </li>
+			<li>A. Harell, R. Jones, S. Makonin, and I. V. Bajić, “TraceGAN: Synthesizing appliance power signatures using generative adversarial networks,”  <em>IEEE Trans. Smart Grid</em>, vol. 12, no. 5, pp. 4553-4563, Sept. 2021. [<a href="https://ieeexplore.ieee.org/document/9426917" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2007.13645" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>H. Choi and I. V. Bajić, “Affine transformation-based deep frame prediction,” <em>IEEE Trans. Image Processing</em>, vol. 30, pp. 3321-3334, Feb. 2021. [<a href="https://ieeexplore.ieee.org/document/9364881" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2009.05666" class="bodyText style3" target="_blank">arXiv</a>] (<b>TIP Featured Article</b>) </li>
+			<li>S. R. Alvar and I. V. Bajić, “Pareto-optimal bit allocation for collaborative intelligence,”  <em>IEEE Trans. Image Processing</em>, vol. 30, pp. 3348-3361, Feb. 2021. [<a href="https://ieeexplore.ieee.org/document/9364873" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2009.12430" class="bodyText style3" target="_blank">arXiv</a>] </li>
+			<li>H. Choi, E. Hosseini, S. R. Alvar, R. A. Cohen, and I. V. Bajić, “A dataset of labelled objects on raw video sequences,” <em>Data in Brief</em>, vol. 34, article no. 106701, Feb. 2021. [<a href="https://doi.org/10.1016/j.dib.2020.106701" class="bodyText style3" target="_blank">DOI</a>] </li>
+			<li>Z. A. Bhotto, R. Jones, S. Makonin, and I. V. Bajić, “Short-term demand prediction using an ensemble of linearly-constrained estimators,”  <em>IEEE Trans. Power Systems</em>, vol. 36, no. 4, pp. 3163-3175, Jul. 2021. [<a href="https://ieeexplore.ieee.org/document/9318533" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+			<li>H. Hadizadeh and I. V. Bajić, “Soft video multicasting using adaptive compressed sensing,”  <em>IEEE Trans. Multimedia</em>, vol. 23, pp. 12-25, Jan. 2021. [<a href="https://ieeexplore.ieee.org/document/9006854" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2003.03092" class="bodyText style3" target="_blank">arXiv</a>] (<b>TMM Featured Article</b>) </li>
+		</ul>
+		<ul class="conference">
+			<li>S. R. Alvar and I. V. Bajić, “Scalable privacy in multi-task image compression,” <em>Proc. IEEE VCIP'21</em>, Munich, Germany, Dec. 2021. [<a href="https://ieeexplore.ieee.org/document/9675357" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+			<li>A. Dhondea, R. A. Cohen, and I. V. Bajić, “DFTS2: Deep feature transmission simulation for collaborative intelligence,” <em>Proc. IEEE VCIP'21</em>, Munich, Germany, Dec. 2021. [<a href="https://ieeexplore.ieee.org/document/9675344" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2112.00794" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/ashivdhondea/dfts2" class="bodyText style3" target="_blank">GitHub</a>] </li>
+			<li>H. Choi and I. V. Bajić, “Latent-space scalability for multi-task collaborative intelligence,” <em>Proc. IEEE ICIP'21</em>, pp. 3562-3566, Anchorage, AK, Sep. 2021. [<a href="https://ieeexplore.ieee.org/document/9506712" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2105.10089" class="bodyText style3" target="_blank">arXiv</a>] (Extended version under the title "Scalable image coding for humans and machines" on <a href="https://arxiv.org/abs/2107.08373" class="bodyText style3" target="_blank">arXiv</a>)</li>
+			<li>A. Dhondea, R. A. Cohen, and I. V. Bajić, “CALTeC: Content-adaptive linear tensor completion for collaborative intelligence,” <em>Proc. IEEE ICIP'21</em>, pp. 2179-2183, Anchorage, AK, Sep. 2021. [<a href="https://ieeexplore.ieee.org/document/9506372" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2106.05531" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/ashivdhondea/dfts2" class="bodyText style3" target="_blank">GitHub</a>]</li>
+			<li>T. Woinoski and I. V. Bajić, “Swimmer stroke rate estimation from overhead race video,” <em>Proc. IEEE ICME Workshop on Artifical Intelligence in Sports (AI-Sports)</em>, Shenzhen, China, Jul. 2021. [<a href="https://ieeexplore.ieee.org/document/9456010" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2104.12056" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>I. V. Bajić, “Latent space inpainting for loss-resilient collaborative object detection,” <em>Proc. IEEE ICC'21</em>, Montreal, Canada, Jun. 2021. [<a href="https://ieeexplore.ieee.org/document/9500417" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2102.00142" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>M. Ulhaq and I. V. Bajić, “Latent space motion analysis for collaborative intelligence,”  <em>Proc. IEEE ICASSP'21</em>, pp. 8498-8502, Toronto, Canada, Jun. 2021. [<a href="https://ieeexplore.ieee.org/document/9413603" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2102.04018" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>I. V. Bajić, W. Lin, and Y. Tian, “Collaborative intelligence: Challenges and opportunities,” <em>Proc. IEEE ICASSP'21</em>, pp. 8493-8497, Toronto, Canada, Jun. 2021. [<a href="https://ieeexplore.ieee.org/document/9413943" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2102.06841" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>S. Lee and I. V. Bajić, “Information flow through U-Nets,” Proc. <em>IEEE ISBI'21</em>, pp. 812-816, Nice, France, Apr. 2021. [<a href="https://ieeexplore.ieee.org/document/9433801" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/2101.08427" class="bodyText style3" target="_blank">arXiv</a>]</li>
+		</ul>
+		<p><strong>2020</strong> </p>
+		<ul class="journal">
+			<li>C. Dinesh, G. Cheung, and I. V. Bajić, “3D point cloud denoising via feature graph Laplacian regularization,” <em>IEEE Trans. Image Processing</em>, vol. 29, pp. 4143-4158, Dec. 2020. [<a href="https://ieeexplore.ieee.org/document/8976421" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+			<li>H. Choi and I. V. Bajić, “Deep frame prediction for video coding,” <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 30, no. 7, pp. 1843-1855, Jul. 2020. [<a href="https://ieeexplore.ieee.org/document/8744618" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://arxiv.org/abs/1901.00062" class="bodyText style3" target="_blank">arXiv</a>] (<b>TCSVT Best Paper Award</b>)
+			<li>C. Dinesh, S. Makonin, and I. V. Bajić, “Residential power forecasting based on affinity aggregation spectral clustering,” <em>IEEE Access</em>, vol. 8, pp. 99431-99444, May 2020. [<a href="https://ieeexplore.ieee.org/document/9102266" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+			<li>L. Bragilevsky and I. V. Bajić, “Tensor completion methods for collaborative intelligence,” <em>IEEE Access</em>, vol. 8, pp. 41162-41174, Feb. 2020. [<a href="https://ieeexplore.ieee.org/document/9017944" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		</ul>
+		<ul class="conference">
+			<li>M. Ulhaq and I. V. Bajić, “ColliFlow: A Library for Executing Collaborative Intelligence Graphs,” <em>NeurIPS'20</em> demo, Vancouver, Canada, Dec. 2020. [<a href="https://yodaembedding.github.io/neurips-2020-demo/" class="bodyText style3" target="_blank">GitHub</a>]</li>
+			<li>H. Choi and I. V. Bajić, “A lightweight model for deep frame prediction in video coding,”  <em>Proc. Asilomar Conf. Signals, Systems, and Computers</em>, pp. 1122-1126, Pacific Grove, CA, Nov. 2020. [<a href="https://ieeexplore.ieee.org/document/9443427" class="bodyText style3" target="_blank">IEEEXplore</a>] (<b>Student Paper Contest Finalist</b>)</li>
+			<li>C. Dinesh, G. Cheung, F. Wang, and I. V. Bajić, “Sampling of 3D point cloud via Gershgorin disc alignment,” <em>Proc. IEEE ICIP'20</em>, pp. 2736-2740, Abu Dhabi, UAE, Oct. 2020. [<a href="https://ieeexplore.ieee.org/document/9190731" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>R. A. Cohen, H. Choi, and I. V. Bajić, “Lightweight compression of neural network feature tensors for collaborative intelligence,” <em>Proc. IEEE ICME'20</em>, pp. 1-6, London, UK, Jul. 2020. [<a href="https://ieeexplore.ieee.org/document/9102797" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+			<li>H. Choi, R. A. Cohen, and I. V. Bajić, “Back-and-forth prediction for deep tensor compression,” <em>Proc. IEEE ICASSP'20</em>, pp. 4467-4471, Barcelona, Spain, May 2020. [<a href="https://arxiv.org/abs/2002.07036" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>C. Dinesh, G. Cheung, and I. V. Bajić, “Super-resolution of 3D color point clouds via fast graph total variation,” <em>Proc. IEEE ICASSP'20</em>, pp. 1983-1987, Barcelona, Spain, May 2020. [<a href="https://ieeexplore.ieee.org/document/9053971" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>S. R. Alvar and I. V. Bajić, “Bit allocation for multi-task collaborative intelligence,” <em>Proc. IEEE ICASSP'20</em>, pp. 4342-4346, Barcelona, Spain, May 2020. [<a href="https://arxiv.org/abs/2002.07048" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>T. Woinoski, A. Harell, and I. V. Bajić, “Towards automated swimming analytics using deep neural networks,” <em>AAAI Workshop on AI in Team Sports</em>, New York, NY, Feb. 2020. [<a href="https://arxiv.org/abs/2001.04433" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>A. Harell and I. V. Bajić, “The data gap in sports analytics and how to close it,” <em>AAAI Workshop on AI in Team Sports</em>, New York, NY, Feb. 2020. [<a href="https://ai-teamsports.weebly.com/uploads/1/2/7/0/127046800/paper9.pdf" class="bodyText style3" target="_blank">PDF</a>]</li>
+		</ul>
+		
+		<p><strong>2019</strong> </p>
+		<ul class="journal">
+			<li>J. Fu, I. V. Bajić, and R. G. Vaughan, “Datasets for face and object detection in fisheye images,” <em>Data in Brief</em>, vol. 27, article no. 104752, Dec. 2019. [<a href="https://doi.org/10.1016/j.dib.2019.104752" class="bodyText style3" target="_blank">DOI</a>]
+			<li>C. Dinesh, S. Makonin, and I. V. Bajić, “Residential power forecasting using load identification and graph spectral clustering,” <em>IEEE Trans. Circuits and Systems II: Express Briefs</em>, vol. 66, no. 11, pp. 1900-1904, Nov. 2019. [<a href="https://www.researchgate.net/publication/330184644_Residential_Power_Forecasting_Using_Load_Identification_and_Graph_Spectral_Clustering" class="bodyText style3" target="_blank">ResearchGate</a>] </li>
+			<li>M. Gaur, S. Makonin, I. V. Bajić, and A. Majumdar, “Performance evaluation of techniques for identifying abnormal energy consumption in buildings,” <i>IEEE Access</i>, vol. 7, pp. 62721-62733, May 2019. [<a href="https://ieeexplore.ieee.org/document/8709671" target="_blank">IEEEXplore</a>]</li>
+			<li>H. Hadizadeh, A. R. Heravi, I. V. Bajić, and P. Karami, “A perceptual distinguishability predictor for JND-noise-contaminated images,” <i>IEEE Trans. Image Processing</i>, vol. 28, no. 5, pp. 2242-2256, May 2019. [<a href="https://ieeexplore.ieee.org/document/8556065" target="_blank">IEEEXplore</a>]</li>
+			<li>X. Shang, G. Wang, X. Zhao, Y. Zuo, J. Liang, and I. V. Bajić, “Weighting quantization matrices for HEVC/H.265-coded RGB videos,” <i>IEEE Access</i>, vol. 7, pp. 36019-36032, Apr. 2019. [<a href="https://ieeexplore.ieee.org/document/8654588" target="_blank">IEEEXplore</a>]</li>
+		</ul>
+		<ul class="conference">
+			<li>M. Ulhaq and I. V. Bajić, “Shared mobile-cloud inference for collaborative intelligence,” demo at <i>NeurIPS'19</i>, Vancouver, BC, Dec. 2019. [<a href="https://arxiv.org/abs/2002.00157" class="bodyText style3" target="_blank">arXiv</a>]</li>
+			<li>E. Ideli, B. Sharpe, I. V. Bajić, and R. G. Vaughan, “Visually assisted time-domain speech enhancement,” <i>Proc. IEEE GlobalSIP'19</i>, Ottawa, ON, Nov. 2019. [<a href="https://ieeexplore.ieee.org/document/8969244" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>C. Dinesh, G. Cheung, and I. V. Bajić, “3D point cloud color denoising using convex graph-signal smoothness priors,”  <i>Proc. IEEE MMSP'19</i>, pp. 1-6, Kuala Lumpur, Malaysia, Sep. 2019. [<a href="https://ieeexplore.ieee.org/document/8901695" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>S. R. Alvar  and I. V. Bajić, “Multi-task learning with compressible features for collaborative intelligence,” <i>Proc. IEEE ICIP'19</i>, pp. 1705-1709, Taipei, Taiwan, Sep. 2019. [<a href="https://arxiv.org/abs/1902.05179" class="bodyText style3" target="_blank">arXiv</a>] [<a href="https://github.com/saeedranjbar12/mtlcfci" target="_blank">code</a>] (<b>Best Student Paper Award</b>)</li>
+			<li>C. Dinesh, G. Cheung, and I. V. Bajić, “3D point cloud super-resolution via graph total variation on surface normals,” <i>Proc. IEEE ICIP'19</i>, pp. 4390-4394, Taipei, Taiwan, Sep. 2019. [<a href="https://arxiv.org/abs/1908.06261" class="bodyText style3" target="_blank">arXiv</a>] (<b>Spotlight Paper - top 10%</b>)</li>
+			<li>A. Harell, S. Makonin, and I. V. Bajić, “WaveNILM: A causal neural network for power disaggregation from the complex power signal,” <em>Proc. IEEE ICASSP'19</em>, pp. 8335-8339, Brighton, UK, May 2019. [<a href="https://arxiv.org/abs/1902.08736" target="_blank">arXiv</a>] [<a href="https://github.com/picagrad/WaveNILM" target="_blank">GitHub</a>]</li>
+			<li>J. Fu, S. R. Alvar, I. V. Bajić, and R. G. Vaughan, “FDDB-360: Face detection in 360-degree fisheye images,” <em>Proc. IEEE MIPR'19</em>, pp. 15-19, San Jose, CA, Mar. 2019. [<a href="https://arxiv.org/abs/1902.02777" target="_blank">arXiv</a>] [<a href="http://dx.doi.org/10.25314/d61c9cad-7a7f-4c77-89c7-2bc664bed00f" target="_blank">data</a>]</li>
+		</ul>
+		<p><strong>2018</strong> </p>
+		<ul class="journal">
+			<li>C. Dinesh, I. V. Bajić, and G. Cheung, “Adaptive nonrigid inpainting of 3D point cloud geometry,” <em>IEEE Signal Processing Letters</em>, vol. 25, no. 6, pp. 878-882, Jun. 2018. [<a href="https://www.researchgate.net/publication/324798026_Adaptive_Non-Rigid_Inpainting_of_3D_Point_Cloud_Geometry" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/324797887_code" class="bodyText style3" target="_blank">code</a>]</li>
+			<li>H. Hadizadeh and I. V. Bajić, “Full-reference objective quality assessment of tone-mapped images,” <i>IEEE Trans. Multimedia</i>, vol. 20, no. 2, pp. 392-404, Feb. 2018. [<a href="https://www.researchgate.net/publication/319067122_Full-Reference_Objective_Quality_Assessment_of_Tone-Mapped_Images" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+		</ul>
+		<ul class="conference">
+			<li>H. Choi and I. V. Bajić, “Deep feature compression for collaborative object detection,” <i>Proc. IEEE ICIP'18</i>, pp. 3743-3747, Athens, Greece, Oct. 2018. [<a href="https://ieeexplore.ieee.org/document/8451100" class="bodyText style3" target="_blank">IEEEXplore</a>][<a href="https://www.researchgate.net/publication/323141509_Deep_feature_compression_for_collaborative_object_detection" class="bodyText style3" target="_blank">ResearchGate</a>] (<b>IEEE SPS Student Travel Grant</b>)</li>
+			<li>H. Unnibhavi, H. Choi, S. R. Alvar, and I. V. Bajić, “DFTS: Deep Feature Transmission Simulator,” demo paper at <i>IEEE MMSP'18</i>, Vancouver, BC, Aug. 2018. [<a href="https://www.researchgate.net/publication/327477545_DFTS_Deep_Feature_Transmission_Simulator" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://github.com/SFU-Multimedia-Lab/DFTS" class="bodyText style3" target="_blank">GitHub</a>]</li>
+			<li>A. Harell, S. Makonin, and I. V. Bajić, “A Recurrent Neural Network for Multisensory Non-Intrusive Load Monitoring on a Raspberry Pi,” demo paper at <i>IEEE MMSP'18</i>, Vancouver, BC, Aug. 2018. [<a href="https://www.researchgate.net/publication/326209625_A_Recurrent_Neural_Network_for_Multisensory_Non-Intrusive_Load_Monitoring_on_a_Raspberry_Pi" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+			<li>S. R. Alvar  and I. V. Bajić, “MV-YOLO: Motion vector-aided tracking by semantic object detection,” <i>Proc. IEEE MMSP'18</i>, Vancouver, BC, Aug. 2018. [<a href="https://www.researchgate.net/publication/324887113_MV-YOLO_Motion_Vector-aided_Tracking_by_Semantic_Object_Detection" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+			<li>H. Choi and I. V. Bajić, “Near-lossless deep feature compression for collaborative intelligence,” <i>Proc. IEEE MMSP'18</i>, Vancouver, BC, Aug. 2018.  [<a href="https://www.researchgate.net/publication/324793106_Near-Lossless_Deep_Feature_Compression_for_Collaborative_Intelligence" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+			<li>C. Dinesh, G. Cheung, I. V. Bajić, and C. Yang, “Fast 3D point cloud denoising via bipartite graph approximation and total variation,” <i>Proc. IEEE MMSP'18</i>, Vancouver, BC, Aug. 2018. [<a href="https://www.researchgate.net/publication/324859968_Fast_3D_Point_Cloud_Denoising_via_Bipartite_Graph_Approximation_Total_Variation" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+			<li>S. R. Alvar, H. Choi, and I. V. Bajić, “Can you find a face in a HEVC bitstream?” <i>Proc. IEEE ICASSP'18</i>, pp. 1288-1292, Calgary, AB, Apr. 2018. [<a href="https://ieeexplore.ieee.org/document/8462654" class="bodyText style3" target="_blank">IEEEXplore</a>] (<b>Featured in IEEE Signal Processing Magazine, May 2020</b>  [<a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9084373" class="bodyText style3" target="_blank">IEEEXplore</a>])</li>
+			<li>H. Choi and I. V. Bajić, “High efficiency compression for object detection,” <i>Proc. IEEE ICASSP'18</i>, pp. 1729-1796, Calgary, AB, Apr. 2018. [<a href="https://www.researchgate.net/publication/323587623_High_efficiency_compression_for_object_detection" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+			<li>S. R. Alvar, H. Choi, and I. V. Bajić, “Can you tell a face from a HEVC bitstream?” <i>Proc. IEEE MIPR'18</i>, Miami, FL, Apr. 2018. [<a href="https://www.researchgate.net/publication/319642926_Can_you_tell_a_face_from_a_HEVC_bitstream" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+		</ul>
+			
+		
+		<p><strong>2017</strong> </p>
+		<ul class="journal">
+			<li>S. H. Khatoonabadi, I. V. Bajić, and Y. Shan, “Compressed-domain visual saliency models: A comparative study,” <i>Multimedia Tools and Applications</i>, vol. 76, no. 24, pp. 26297–26328, Dec. 2017. [<a href="https://www.researchgate.net/publication/301648390_Compressed-domain_visual_saliency_models_A_comparative_study" class="bodyText style3" target="_blank">ResearchGate</a>] </li>
+			<li>H. Hadizadeh, A. Rajati, and I. V. Bajić, “Saliency-guided just noticeable distortion estimation using the normalized Laplacian pyramid,” <i>IEEE Signal Processing Letters</i>, vol. 24, no. 8, pp. 1218-1222, Aug. 2017. [<a href="https://www.researchgate.net/publication/317730087_Saliency-guided_Just_Noticeable_Distortion_Estimation_Using_the_Normalized_Laplacian_Pyramid" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+			<li>M. Z. A. Bhotto, S. Makonin, and I. V. Bajić, “Load disaggregation based on aided linear integer programming,” <em>IEEE Trans. Circuits and Systems II: Express Briefs</em>, vol. 64, no. 7, pp. 792 - 796, Jul. 2017. [<a href="https://www.researchgate.net/publication/301846849_Load_Disaggregation_Based_on_Aided_Linear_Integer_Programming" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/306961014_NILM-TCAS" class="bodyText style3" target="_blank">code</a>]</li>
+			<li>C.-H. Kwak and I. V. Bajić, “Online MoCap data coding with bit allocation, rate control, and motion-adaptive post-processing,” <em>IEEE Trans. Multimedia</em>, vol. 19, no. 6, pp. 1127-1141, Jun. 2017. [<a href="https://www.researchgate.net/publication/312168574_Online_MoCap_Data_Coding_with_Bit_Allocation_Rate_Control_and_Motion-Adaptive_Post-Processing" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/312168734_MoCap_Coder" class="bodyText style3" target="_blank">code</a>]</li>
+		    <li>H. Khalilian, I. V. Bajić, and R. G. Vaughan, “A simulation study of a 3D sound field reproduction system for immersive communication,” <em>IEEE/ACM Trans. Audio, Speech, and Language Processing</em>, vol. 25, no. 5, pp. 980-995, May 2017. [<a href="https://www.researchgate.net/publication/313709430_A_Simulation_Study_of_a_3D_Sound_Field_Reproduction_System_for_Immersive_Communication" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/313822275_Immersive-SFR-code" class="bodyText style3" target="_blank">code</a>]</li>
+		</ul>
+		<ul class="conference">
+			<li>C. Dinesh, I. V. Bajić, and G. Cheung, “Exemplar-based framework for 3D point cloud hole filling,” <em>Proc. IEEE VCIP'17</em>, St. Petersburg, FL, Dec. 2017. [<a href="https://www.researchgate.net/publication/319851799_Exemplar-based_Framework_for_3D_Point_Cloud_Hole_Filling" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/321780814_code" target="_blank" class="bodyText style3">code</a>]</li>
+			<li>H. Choi and I. V. Bajić, “HEVC intra features for human detection,” <em>Proc. IEEE GlobalSIP'17</em>, pp. 393-397, Montreal, QC, Nov. 2017. [<a href="https://ieeexplore.ieee.org/document/8308671" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<li>C. Dinesh, S. Makonin, and I. V. Bajić, “Incorporating time-of-day usage patterns into non-intrusive load monitoring,” <em>Proc. IEEE GlobalSIP'17</em>, pp. 1110-1114, Montreal, QC, Nov. 2017. [<a href="https://ieeexplore.ieee.org/document/8309133" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+			<!-- <li>L. Bragilevsky and I. V. Bajić, “Deep learning for Amazon satellite image analysis,” <em>Proc. IEEE PacRim'17</em>, Victoria, BC, Aug. 2017. </li> -->
+			<li>H. Choi and I. V. Bajić, “Corner proposals from HEVC bitstreams,” <em>Proc. IEEE ISCAS'17</em>, pp. 1-4, Baltimore, MD, May 2017. [<a href="https://www.researchgate.net/publication/315678696_Corner_Proposals_from_HEVC_Bitstreams" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+		</ul>
+		<p><strong>2016</strong> </p>
+		<ul class="book">
+		    <li>I. V. Bajić, “Video streaming,” AccessScience, McGraw-Hill Education, 2016 [<a href="http://dx.doi.org/10.1036/1097-8542.732075" class="bodyText style3" target="_blank">AccessScience</a>]</li>
+		</ul>
+		<ul class="journal">
+			<li>H. Hadizadeh and I. V. Bajić, “Color Gaussian jet features for no-reference quality assessment of multiply-distorted images,” <i>IEEE Signal Processing Letters</i>, vol. 23, no. 12, pp. 1717-1721, Dec. 2016. [<a href="https://www.researchgate.net/publication/309141844_Color_Gaussian_Jet_Features_For_No-reference_Quality_Assessment_of_Multiply-distorted_Images" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/320457073_Code_for_ColorJet-IQA" target="_blank" class="bodyText style3">code</a>]</li>
+		    <li>S. Makonin, F. Popowich, I. V. Bajić, B. Gill, and L. Bartram, “Exploiting HMM sparsity to perform online real-time nonintrusive load monitoring (NILM),” <em>IEEE Trans. Smart Grid</em>, vol. 7, no. 6, pp. 2575-2585, Nov. 2016. [<a href="https://www.researchgate.net/publication/282650586_Exploiting_HMM_Sparsity_to_Perform_Online_Real-Time_Nonintrusive_Load_Monitoring_%28NILM%29" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://github.com/smakonin/SparseNILM" class="bodyText style3" target="_blank">code</a>] (<b>ISI Highly Cited Paper</b>)</li>
+			<li>H. Hadizadeh and I. V. Bajić, “No-reference image quality assessment using statistical wavelet-packet features,” <i>Pattern Recognition Letters</i>, vol. 80, pp. 144–149, Sep. 2016. [<a href="http://ac.els-cdn.com/S0167865516301349/1-s2.0-S0167865516301349-main.pdf?_tid=0d047ffa-38ae-11e6-8d98-00000aab0f26&acdnat=1466623267_8094fb94560e428250851a07f5028138" class="bodyText style3" target="_blank">pdf</a>] [<a href="http://www.sfu.ca/~ibajic/software/WPD_NR_IQA.rar" class="bodyText style3" target="_blank">code</a>]</li>
+			<li>H. Khalilian, I. V. Bajić, and R. G. Vaughan, “Comparison of loudspeaker placement methods for sound field reproduction,” <em>IEEE/ACM Trans. Audio, Speech, and Language Processing</em>, vol. 24, no.8, pp. 1364 – 1379, Aug. 2016. [<a href="https://www.researchgate.net/publication/301362470_Comparison_of_Loudspeaker_Placement_Methods_for_Sound_Field_Reproduction" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/301362762_SFRplacement" class="bodyText style3" target="_blank">code</a>] (<b>Front cover of July/August issue</b>)</li>
+		    <li>S. Makonin, B. Ellert, I. V. Bajić, and F. Popowich, “Electricity, water, and natural gas consumption of a residential house in Canada from 2012 to 2014,” <em>Scientific Data</em> (Nature Publishing Group), vol. 3, article no. 160037, Jun. 2016. [<a href="http://www.nature.com/articles/sdata201637" class="bodyText style3" target="_blank">nature.com</a>] </li>
+			<li>V. A. Mateescu and I. V. Bajić, “Visual attention retargeting,” <i>IEEE MultiMedia</i>, vol. 23, no. 1, pp. 82-91, Jan.-Mar. 2016. [<a href="https://ieeexplore.ieee.org/document/7155433" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		</ul>
+		<ul class="conference">
+			<li>M. P. Stapleton and I. V. Bajić, “Robust domain-filling plumb-line lens distortion correction,” <em>Proc. IEEE ISM'16</em>, pp. 507-514, San Jose, CA, Dec. 2016. [<a href="http://ieeexplore.ieee.org/document/7823679/" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="http://www.sfu.ca/~ibajic/software/ISM-2016-code.rar" class="bodyText style3" target="_blank">code</a>]</li>
+			<li>H. Khalilian, I. V. Bajić, and R. G. Vaughan, “Learning to reproduce a sound field,” <em>Proc. IEEE MLSP'16</em>, Salerno, Italy, Sep. 2016. [<a href="https://www.researchgate.net/publication/308519961_Learning_to_reproduce_a_sound_field" class="bodyText style3" target="_blank">ResearchGate</a>] (<b>MLSP Student Travel Grant</b>) </li>
+			<li>J. Lin and I. V. Bajić, “A platform for subjective image quality evaluation on mobile devices,” <i>Proc. IEEE CCECE'16</i>, Vancouver, BC, May 2016. [<a href="http://dx.doi.org/ 10.1109/CCECE.2016.7726650" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+			<li>M. P. Stapleton, M. Z. A. Bhotto and I. V. Bajić, “A simulation environment for visual-inertial sensor fusion,” <i>Proc. IEEE CCECE'16</i>, Vancouver, BC, May 2016. [<a href="http://dx.doi.org/10.1109/CCECE.2016.7726705" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		</ul>
+		
+		
+		<p><strong>2015</strong> </p>
+		<ul class="journal">	
+			<li>S. H. Khatoonabadi, I. V. Bajić, and Y. Shan, “Compressed-domain correlates of human fixations in dynamic scenes,” <i>Multimedia Tools and Applications</i>, vol. 74, no. 22, pp. 10057-10075, Nov. 2015. (Special Issue on Perception Inspired Video Processing) [<a href="https://www.researchgate.net/publication/279525217_Compressed-Domain_Correlates_of_Human_Fixations_in_Dynamic_Scenes" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="http://www.sfu.ca/~ibajic/software/kbs_pivp2014_code.rar" class="bodyText style3" target="_blank">code</a>]</li>
+		    <li>Md. Z. A. Bhotto and I. V. Bajić, “Constant modulus blind adaptive beamforming based on unscented Kalman filtering,” <em>IEEE Signal Processing Letters</em>, vol. 22, no. 4, pp. 474-478, Apr. 2015. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=6922488" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		    <li>K. Min, J. Ma, D. Sim, and I. V. Bajić, “Bi-directional mesh-based frame rate up-conversion with a dense motion vector map,” <em>IEEE MultiMedia</em>, vol. 22, no. 2, pp. 36-45, Apr.-Jun. 2015. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6786195" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		    <li>K.-Y. Min, W. Lim, J. Nam, D. Sim, and I. V. Bajić, “Distributed video coding supporting hierarchical GOP structures with transmitted motion vectors,” <em>EURASIP J. Image and Video Processing</em>, 2015:12, May 2015. [<a href="http://jivp.eurasipjournals.com/content/2015/1/12" class="bodyText style3" target="_blank">Springer</a>]</li>
+		</ul>
+		<ul class="conference">
+			<li>S. H. Khatoonabadi, N. Vasconcelos, I. V. Bajić, and Y. Shan, “How many bits does it take for a stimulus to be salient?,” <i>Proc. IEEE CVPR'15</i>, pp. 5501-5510, Boston, MA, Jun. 2015. [<a href="https://openaccess.thecvf.com/content_cvpr_2015/html/Khatoonabadi_How_Many_Bits_2015_CVPR_paper.html" class="bodyText style3" target="_blank">CVF</a>] [<a href="https://ieeexplore.ieee.org/document/7299189" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="http://www.sfu.ca/~ibajic/software/kvbs_cvpr2015.rar" class="bodyText style3" target="_blank">code</a>] (<b>podium presentation, 3.3% acceptance rate</b>)</li>
+		    <li>H. Khalilian, I. V. Bajić, and R. G. Vaughan, “Joint optimization of loudspeaker placement and radiation patterns for sound field reproduction,” <em>Proc. IEEE ICASSP'15</em>, pp. 519-523, Brisbane, Australia, Apr. 2015. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=7178023" class="bodyText style3" target="_blank">IEEEXplore</a>] (<b>IEEE SPS Student Travel Grant</b>)</li>
+		</ul>
+		
+		<p><strong>2014</strong> </p>
+		    <ul class="journal">
+		      <li>H. Hadizadeh and I. V. Bajić, “Saliency-aware video compression,” <em>IEEE Trans. Image Processing</em>, vol. 23, no. 1, pp. 19-33, Jan. 2014. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6605606" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://www.researchgate.net/publication/258935941_SAVC-code" target="_blank" class="bodyText style3">code</a>]</li>
+		    </ul>
+		    <ul class="conference">
+		      <li>V. A. Mateescu and I. V. Bajić, “Can subliminal flicker guide attention in natural images?,” <i>Proc. ACM Multimedia PIVP</i>, pp. 33-34, Orlando, FL, Nov. 2014. [<a href="http://dl.acm.org/citation.cfm?id=2663012&CFID=456739913&CFTOKEN=17248534" class="bodyText style3" target="_blank">ACM DL</a>] [<a href="https://www.researchgate.net/publication/265467451_Flicker_PIVP2014_supplementary" class="bodyText style3" target="_blank">supplement</a>]</li>
+		      <li>S. H. Khatoonabadi, I. V. Bajić, and Y. Shan, “Compressed-domain correlates of fixations in video,” <i>Proc. ACM Multimedia PIVP</i>, pp. 3-8, Orlando, FL, Nov. 2014. [<a href="http://dl.acm.org/citation.cfm?id=2663008&CFID=456739913&CFTOKEN=17248534" class="bodyText style3" target="_blank">ACM DL</a>] [<a href="http://www.sfu.ca/~ibajic/software/kbs_pivp2014_code.rar" class="bodyText style3" target="_blank">code</a>]</li>
+		      <li>V. A. Mateescu and I. V. Bajić, “Attention retargeting by color manipulation in images,” <i>Proc. ACM Multimedia PIVP</i>, pp. 15-20, Orlando, FL, Nov. 2014. [<a href="http://dl.acm.org/citation.cfm?id=2663009&CFID=456739913&CFTOKEN=17248534" class="bodyText style3" target="_blank">ACM DL</a>] [<a href="https://www.researchgate.net/publication/265467626_Color_PIVP2014_implementation" class="bodyText style3" target="_blank">code</a>]</li>
+		      <li>S. H. Khatoonabadi, I. V. Bajić, and Y. Shan, “Comparison of visual saliency models for compressed video,” <em>Proc. IEEE ICIP'14</em>, pp. 1081-1085, Paris, France, Oct. 2014. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=7025215" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="http://www.sfu.ca/~ibajic/software/CSE-ICIP2014.rar" class="bodyText style3" target="_blank">code</a>]</li>
+		      <li>C.-H. Kwak and I. V. Bajić, “Hybrid compression of dynamic 3D mesh data,” <em>Proc. IEEE ICASSP'14</em>, pp. 6183-6187, Florence, Italy, May 2014. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6854784" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>B. Macchiavello, C. Dorea, E. Hung, G. Cheung, and I. V. Bajić, “Low-saliency prior for disocclusion hole filling in DIBR-synthesized images,” <em>Proc. IEEE ICASSP'14</em>, pp. 579-583, Florence, Italy, May 2014. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6853662" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		    </ul>
+		    
+		<p><strong>2013</strong> </p>
+		    <ul class="journal">
+		      <li>H. Choi, J. Yoo, J. Nam, D. Sim, and I. V. Bajić, “Pixel-wise unified rate-quantization model for multi-level rate control,” <em>IEEE J. Sel. Topics Signal Process.</em>, vol. 7, no. 6, pp. 1112-1123, Dec. 2013. (Special Issue on Video Coding: HEVC and Beyond) [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6552971" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>H. Hadizadeh, I. V. Bajić, and G. Cheung, “Video error concealment using a computation-efficient low saliency prior,” <em>IEEE Trans. Multimedia</em>, vol. 15, no. 8, pp. 2099-2113, Dec. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6589994" class="bodyText style3" target="_blank">IEEEXplore</a>]
+		      <li>H. Khalilian and I. V. Bajić, “Video watermarking with empirical PCA-based decoding,” <em>IEEE Trans. Image Processing</em>, vol. 22, no. 12, pp. 4825-4840, Dec. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6578562" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://www.researchgate.net/publication/258939759_video_watermarking" target="_blank" class="bodyText style3">code</a>]</li>
+		      <li>P. Wan, Y. Feng, G. Cheung, I. V. Bajić, and O. C. Au, “3D motion estimation for visual saliency modeling,” <em>IEEE Signal Processing Letters</em>, vol. 20, no. 10, pp. 972-975, Oct. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6576147" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>S. H. Khatoonabadi and I. V. Bajić, "Video object tracking in the compressed domain using spatio-temporal Markov random fields," <em>IEEE Trans. Image Processing</em>, vol. 22, no. 1, pp. 300-313, Jan. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6272352" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://www.researchgate.net/publication/258938622_ST-MRF_tracking" target="_blank" class="bodyText style3">code</a>]</li>		      
+                    </ul>
+		    <ul class="conference">
+		      <li>H. Khalilian, I. V. Bajić, and R. G. Vaughan, “Loudspeaker placement for sound field reproduction by constrained matching pursuit,” <em>Proc. IEEE WASPAA'13</em>, New Paltz, NY, Oct. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6701838" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>C. Qian and I. V. Bajić, “Global motion estimation under translation-zoom ambiguity,” <em>Proc. IEEE PacRim'13</em>, pp. 46-51, Victoria, BC, Aug. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6625447" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>S. Makonin, F. Popowich, L. Bartram, B. Gill, and I. V. Bajić, “AMPds: A public dataset for load disaggregation and eco-feedback research,” <em>Proc. IEEE EPEC'13</em>, Halifax, NS, Aug. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6802949" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>C. Qian and I. V. Bajić, “Frame rate up-conversion using global and local higher-order motion,” <em>Proc. IEEE ICME'13</em>, San Jose, CA, Jul. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6607490" class="bodyText style3" target="_blank">IEEEXplore</a>] (<b>Best Paper Finalist</b>)</li>
+		      <li>V. A. Mateescu and I. V. Bajić, “Guiding visual attention by manipulating orientation in images,” <em>Proc. IEEE ICME'13</em>, San Jose, CA, Jul. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6607624" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://youtu.be/9cDOS07MXXc" class="bodyText style3" target="_blank">YouTube</a>] </li>
+		      <li>H. Khalilian, I. V. Bajić, and R. G. Vaughan, “3D sound field reproduction using diverse loudspeaker patterns,” <em>Proc. IEEE ICME'13 Workshops</em>, short papers track, San Jose, CA, Jul. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6618247" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>S. H. Khatoonabadi and I. V. Bajić, “Still visualization of object motion in compressed video,” <em>Proc. IEEE ICME'13 Workshops - MMIX</em>, San Jose, CA, Jul. 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6618333" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://www.researchgate.net/publication/258939590_Visualization" target="_blank" class="bodyText style3">code</a>]</li>
+		      <li>S. H. Khatoonabadi and I. V. Bajić, “Compressed-domain global motion estimation based on the Normalized Direct Linear Transform algorithm,” presented at <em>ITC-CSCC'13</em>, Yeosu, Korea, Jul. 2013. [<a href="https://www.researchgate.net/publication/258021612_Compressed-Domain_Global_Motion_Estimation_Based_on_the_Direct_Linear_Transform_Algorithm" class="bodyText style3" target="_blank">ResearchGate</a>] [<a href="https://www.researchgate.net/publication/258934920_NDLT_Compressed_GME" target="_blank" class="bodyText style3">code</a>]</li>
+		      <li>J. Nam, I. V. Bajić, and D. Sim, “Novel motion and disparity prediction for multi-view video coding,” <em>Proc. IEEE IVMSP'13</em>, Seoul, Korea, June 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6611924" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>W. Lim, I. V. Bajić, and D. Sim, “QP initialization and adaptive MAD prediction for rate control in HEVC-based multi-view video coding,” <em>Proc. IEEE IVMSP'13</em>, Seoul, Korea, June 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6611925" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>C.-H. Kwak and I. V. Bajić, “MoCap data coding with unrestricted quantization and rate control,” <em>Proc. IEEE ICASSP'13</em>, pp. 3741-3745, Vancouver, BC, May 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6638357" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>P. Wan, Y. Feng, G. Cheung, I. V. Bajić, O. C. Au, and Y. Ji, “3D motion in visual saliency modeling,” <em>Proc. IEEE ICASSP'13</em>, pp. 1831-1835, Vancouver, BC, May 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6637969" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>H. Khalilian, I. V. Bajić, and R. G. Vaughan, “Towards optimal loudspeaker placement for sound field reproduction,” <em>Proc. IEEE ICASSP'13</em>, pp. 321-325, Vancouver, BC, May 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6637661" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>W. Lim, I. V. Bajić, and D. Sim, “QP initialization and interview MAD prediction for rate control in HEVC-based multi-view video coding,” <em>Proc. IEEE ICASSP'13</em>, pp. 2045-2049, Vancouver, BC, May 2013. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6638013" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+                    </ul>
+
+		<p><strong>2012</strong> </p>
+		    <ul class="journal">
+		      <li>H. Hadizadeh, M. J. Enriquez, and I. V. Bajić, &quot;Eye-tracking database for a set of standard video sequences,&quot; <em>IEEE Trans. Image Processing</em>, vol. 21, no. 2, pp. 898-903, Feb. 2012. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5986709" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="http://www.sfu.ca/~ibajic/datasets/SFU_etdb.rar" class="bodyText style3" target="_blank">dataset</a>]</li>
+		    </ul>
+		    <ul class="conference">
+		      <li>V. A. Mateescu, H. Hadizadeh, and I. V. Bajić, “Evaluation of several visual saliency models in terms of gaze prediction accuracy on video,” <em>Proc. IEEE Globecom'12 Workshop: QoEMC</em>, pp. 1304-1308, Anaheim, CA, Dec. 2012. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6477770" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>H. Hadizadeh, M. Fatourechi, and I. V. Bajić, “An automatic lyrics recognition system for digital videos,” presented at <em>IEEE MMSP'12</em> (On-going Work Track), Banff, AB, Sep. 2012. [<a href="pubs/hfb_mmsp2012.pdf" class="bodyText style3" target="_blank">pdf</a>]</li>
+		      <li>H. Hadizadeh, I. V. Bajić, and G. Cheung, “Saliency-cognizant error concealment in loss-corrupted streaming video,” <em>Proc. IEEE ICME'12</em>, pp. 73-78, Melbourne, Australia, Jul. 2012. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6298377" class="bodyText style3" target="_blank">IEEEXplore</a>] (<b>Best Paper Runner-up Award</b>)</li>
+		      <li>J. Nam, D. Sim, and I. V. Bajić, “HEVC-based adaptive quantization for screen content videos,” <em>Proc. IEEE BMSB'12</em>, Seoul, Korea, Jun. 2012. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6264265" class="bodyText style3" target="_blank">IEEEXplore</a>]</li> 
+		    </ul>
+
+		<p><strong>2011</strong> </p>
+		    <ul class="book">
+		      <li>I. V. Bajić, &quot;Robust SWT video coding,&quot; Section 13.2 in <em>Multidimensional Signal, Image and Video Processing and Coding</em>, (J. W. Woods), pp. 540-550, Second Edition, Elsevier - Academic Press, 2011. ISBN 978-0123814203 [<a href="http://www.amazon.com/Multidimensional-Signal-Processing-Coding-Second/dp/0123814200" class="bodyText style3" target="_blank">Amazon</a>] </li>
+		    </ul>
+		    <ul class="journal">
+		      <li>H. Hadizadeh and I. V. Bajić, "Burst loss resilient packetization of video," <em>IEEE Trans. Image Processing</em>, vol. 20, no. 11, pp. 3195-3206, Nov. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5739112" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>Y.-M. Chen and I. V. Bajić, "A joint approach to global motion estimation and motion segmentation from a coarsely sampled motion vector field," <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 21, no. 9, pp. 1316-1328, Sep. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5756650" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://www.researchgate.net/publication/258938386_GME_SEG_software" target="_blank" class="bodyText style3">code</a>]</li>
+		      <li>H. Hadizadeh and I. V. Bajić, "Rate-distortion optimized pixel-based motion vector concatenation for reference picture selection," <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 21, no. 8, pp. 1139-1151, Aug. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5742983" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>Y.-M. Chen, I. V. Bajić, and P. Saeedi, &quot;Moving region segmentation from compressed video using global motion estimation and Markov random fields,&quot; <em>IEEE Trans. Multimedia</em>, vol. 13, no. 3, pp. 421-431, Jun. 2011. (Special Issue on ICME 2010) [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5733418" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>W. Zhang, X. Shao, M. Torki, A. HajShirMohammadi, and I. V. Bajić, "Unequal error protection of JPEG2000 images using short block length turbo codes," <em>IEEE Communications Letters</em>, vol. 15, no. 6, pp. 659-661, Jun. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5755149" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>I. V. Bajić and X. Ma, "A testbed and methodology for comparing live video frame rate control methods," <em>IEEE Signal Processing Letters</em>, vol. 18, no. 1, pp. 31-34, Jan. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5620960" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		    </ul>
+		    <ul class="conference">
+		      <li>H. Hadizadeh, I. V. Bajić, P. Saeedi, and S. Daly, "Good-looking green images," <em>Proc. IEEE ICIP'11</em>, pp. 3177-3180, Brussels, Belgium, Sep. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6116342" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>H. Choi, J. Nam, D. Sim, and I. V. Bajić, "Scalable video coding based on high efficiency video coding (HEVC)," <em>Proc. IEEE PacRim'11</em>, pp. 346-351, Victoria, BC, Aug. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6032917" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>Y.-M. Chen and I. V. Bajić, "Spatio-temporal super-resolution from compressed video employing global and local motion," <em>Proc. IEEE PacRim'11</em>, pp. 907-912, Victoria, BC, Aug. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6033016" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>H. Khalilian and I. V. Bajić, "Multiplicative video watermarking with semi-blind maximum likelihood decoding for copyright protection," <em>Proc. IEEE PacRim'11</em>, pp. 125-130, Victoria, BC, Aug. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6032879" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>J. Nam, W. Lim, D. Sim, and I. V. Bajić, "Multi-view video coding based on high efficiency video coding (HEVC)," presented at <em>ITC-CSCC 2011</em>, Gyeongju, Korea, Jun. 2011.</li>
+		      <li>Y.-M. Chen and I. V. Bajić, "Predictive video decoding using GME and motion reliability," <em>Proc. SPIE Applications of Digital Image Processing XXXIV</em>, vol. 8135, San Diego, CA, Aug. 2011.</li>
+		      <li>H. Hadizadeh and I. V. Bajić, "Saliency-preserving video compression," presented at <em>IEEE AVCC</em>, in conjunction with <em>IEEE ICME'11</em>, Barcelona, Spain, Jul. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6012194" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>C.-H. Kwak and I. V. Bajić, "Error concealment strategies for motion capture data streaming," presented at <em>IEEE StreamComm</em>, in conjunction with <em>IEEE ICME'11</em>, Barcelona, Spain, Jul. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6012175" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>C.-H. Kwak and I. V. Bajić, "Hybrid low-delay compression of motion capture data," <em>Proc. IEEE ICME'11</em>, Barcelona, Spain, Jul. 2011. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=6011934" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		    </ul>
+
+		<p><strong>2010</strong> </p>
+		    <ul class="journal">
+		      <li>S. Bahmani, I. V. Bajić, and A. HajShirMohammadi, "Joint decoding of unequally protected JPEG2000 bitstreams and Reed-Solomon codes," <em>IEEE Trans. Image Processing</em>, vol. 19, no. 10, pp. 2693 - 2704, Oct. 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5458003" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>Y.-M. Chen and I. V. Bajić, &quot;Region-based predictive decoding of video,&quot; <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 20, no. 3, pp. 452-457, Mar. 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5308425" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="software/RBPD_software.zip" target="_blank" class="bodyText style3">code</a>]</li>
+		      <li>Y.-M. Chen and I. V. Bajić, &quot;Motion vector outlier rejection cascade for global motion estimation,&quot; <em>IEEE Signal Processing Letters</em>, vol. 17, no. 2, pp. 197-200, Feb. 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5337984" class="bodyText style3" target="_blank">IEEEXplore</a>] [<a href="https://www.researchgate.net/publication/258938629_OR_GME_software" target="_blank" class="bodyText style3">code</a>]</li>
+		    </ul>
+		    <ul class="conference">
+		      <li>Y.-M. Chen, I. V. Bajić, and P. Saeedi, &quot;Motion segmentation in compressed video using Markov random fields,&quot; <em>Proc. IEEE ICME'10</em>, pp. 760-765, Singapore, July 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5583034" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>H. Hadizadeh and I. V. Bajić, &quot;Pixel-based motion vector concatenation for reference picture selection,&quot; <em>Proc. IEEE ICME'10</em>, pp. 209-213, Singapore, July 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5583556" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>Y.-M. Chen and I. V. Bajić, &quot;Predictive video decoding based on ordinal depth of moving regions,&quot; <em>Proc. IEEE ICC'10</em>, Cape Town, South Africa, May 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5501776" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>H. Hadizadeh and I. V. Bajić, &quot;Burst loss resilient packetization of video,&quot; <em>Proc. IEEE ICC'10</em>, Cape Town, South Africa, May 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5501773" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>I. V. Bajić and X. Ma, &quot;MCL.JIT library for scalable live video in Max/MSP/Jitter,&quot; <em>Proc. IEEE CCECE 2010</em>, Calgary, AB, May 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5575244" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>H. Hadizadeh and I. V. Bajić, &quot;NAL-SIM: An interactive simulator for H.264/AVC video coding and transmission,&quot; <em>Proc. IEEE CCNC'10</em>, Las Vegas, NV, Jan. 2010. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5421673" class="style3" target="_blank">IEEEXplore</a>] [<a href="https://www.researchgate.net/publication/258938754_NAL-SIM_v10" target="_blank" class="bodyText style3">code</a>] </li>
+		    </ul>
+
+		<p><strong>2009</strong> </p>
+		    <ul class="journal">
+		      <li>Y. Shan, I. V. Bajić, J. W. Woods, and S. Kalyanaraman, &quot;Scalable video streaming with fine grain adaptive forward error correction,&quot; <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 19, no. 9, pp. 1302-1314, Sep. 2009. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=4914851" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+                    </ul>
+		    <ul class="conference">
+		      <li>Y.-M. Chen and I. V. Bajić, &quot;Compressed-domain moving region segmentation with pixel precision using motion integration,&quot; <em>Proc. IEEE PacRim'09</em>, pp. 442-447, Victoria, BC, August 2009. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5291331" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>Y.-M. Chen, I. V. Bajić, and C. Qian, &quot;Frame rate up-conversion of compressed video using region segmentation and depth ordering,&quot; <em>Proc. IEEE PacRim'09</em>, pp. 431-436, Victoria, BC, August 2009. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5291333" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>S. Bahmani, I. V. Bajić, and A. HajShirMohammadi, &quot;Improved joint source-channel decoding of JPEG2000 images and Reed-Solomon codes,&quot; <em>Proc. IEEE ICC'09</em>, Dresden, Germany, June 2009. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5305946" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>			
+		      <li>S. M. Amiri and  I. V. Bajić, &quot;Subset selection in Type-II hybrid ARQ/FEC for video multicast,&quot; <em>Proc. IEEE ICC'09</em>, Dresden, Germany, June 2009. </li>			
+		      <li>Y.-M. Chen, I. V. Bajić, and P. Saeedi, &quot;Coarse-to-fine moving region segmentation in compressed video,&quot; <em>Proc. IEEE WIAMIS'09</em>, pp. 45-48, London, UK, May 2009. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=5031428&isnumber=5031414" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+                    </ul>
+
+		<p><strong>2008</strong> </p>
+		    <ul class="book">
+		      <li>I. V. Bajić, <em>Robust Subband/Wavelet Coding and Transmission of Images and Video</em>, VDM Verlag, 2008. ISBN 978-3639104400 [<a href="http://www.amazon.com/Robust-Subband-Wavelet-Coding-Transmission/dp/3639104404/ref=sr_1_1?ie=UTF8&s=books&qid=1239055686&sr=1-1" class="bodyText style3" target="_blank">amazon</a>] </li>
+                      <li>I. V. Bajić, &quot;Error control for broadcasting and multicasting: An overview,&quot; in <em>Mobile Multimedia Broadcasting Standards: Technology and Practice</em>, (F.-L. Luo, ed.), pp. 313-335, Springer, 2008. ISBN 978-0-387-78262-1 [<a href="http://www.springerlink.com/content/um77m84735m2131t/" class="bodyText style3" target="_blank">pdf</a>][<a href="http://www.amazon.com/Mobile-Multimedia-Broadcasting-Standards-Technology/dp/0387782621" class="bodyText style3" target="_blank">amazon</a>] </li>
+		    </ul>
+		    <ul class="conference">
+		      <li>S. Bahmani, I. V. Bajić, and A. HajShirMohammadi, &quot;Joint source-channel decoding of JPEG2000 images with unequal loss protection,&quot; <em>Proc. IEEE ICASSP'08</em>, pp. 1365-1368, Las Vegas, NV, March 2008. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=4517872" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+                      <li>S. M. Amiri and  I. V. Bajić, &quot;A two-stage H.264/AVC encoder for video streaming with fast reference picture selection,&quot; <em>Proc. ACM WMuNeP’08</em>, pp. 37-44, Vancouver, BC, Oct. 2008. </li>
+                      <li>S. M. Amiri and  I. V. Bajić, &quot;A novel noncausal whole-frame concealment algorithm for video streaming,&quot; <em>IEEE ISM’08</em>, pp. 154-159, Berkeley, CA, Dec. 2008.</li>
+                    </ul>
+
+		<p><strong>2007</strong> </p>
+		    <ul class="journal">
+		      <li>I. V. Bajić and J. W. Woods, &quot;Error concealment for scalable motion-compensated subband/wavelet video coders,&quot; <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 17, no. 4, pp. 508-514, Apr. 2007. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=4162520" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>I. V. Bajić, &quot;Efficient cross-layer error control for wireless video multicast,&quot; <em>IEEE Trans. Broadcasting</em>, vol. 53, no. 1, part 2, pp. 276-285, March 2007. (Special Issue on Mobile Multimedia Broadcasting) [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=4114776" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		    </ul>
+		    <ul class="conference">
+		      <li>Y.-M. Chen and I. V. Bajić, &quot;Predictive decoding for delay reduction in video communications,&quot; <em>Proc. IEEE Globecom'07</em>, pp. 2053-2057, Washington, DC, November 2007. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=4411303&isnumber=4410910" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>I. V. Bajić, &quot;The effects of channel correlation on the performance of some multiple description schemes,&quot; <em>Proc. Canadian Workshop on Information Theory (CWIT'07)</em>, pp. 93-96, Edmonton, AB, Canada, June 2007. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=4259763&isnumber=4259731" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		    </ul>
+
+		<p><strong>2006</strong> </p>
+		    <ul class="book">
+		      <li>I. V. Bajić, &quot;Robust SWT video coding,&quot; Section 12.2 in <em>Multidimensional Signal, Image and Video Processing and Coding</em>, (J. W. Woods), pp. 447-457, Elsevier - Academic Press, 2006. ISBN 978-0120885169 [<a href="http://www.amazon.com/Multidimensional-Signal-Image-Processing-Coding/dp/0120885166" class="bodyText style3" target="_blank">amazon</a>]. </li>
+		    </ul>
+		    <ul class="journal">
+		      <li>I. V. Bajić, &quot;Noncausal error control for video streaming over wireless packet networks,&quot; <em>IEEE Trans. Multimedia</em>, vol.8, no. 6, pp. 1263-1273, Dec. 2006. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=4014206&isnumber=4014203" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>P. Luykx, I. V. Bajić, and S. Khuri,  &quot;NXSensor web tool for evaluating DNA for nucleosome exclusion  sequences and accessibility to binding factors,&quot; <em>Nucleic Acids Research</em>, vol. 34, Web Server issue, pp. W560-W565, July 2006. [<a href="http://nar.oxfordjournals.org/cgi/reprint/34/suppl_2/W560" class="bodyText style3" target="_blank">pdf</a>] </li>
+		      <li>I. V. Bajić, &quot;Detection-theoretic analysis of MatInspector,&quot; <em>IEEE Trans. Signal Processing</em>, vol. 54, no. 6, part 2, pp. 2388-2393, June 2006. (Special Issue on Genomic Signal Processing) [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1634841&isnumber=34284" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>I. V. Bajić, &quot;Adaptive MAP error concealment for dispersively packetized wavelet-coded images,&quot; <em>IEEE Trans. Image Processing</em>, vol. 15, no. 5, pp. 1226-1235, May 2006. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1621244&isnumber=33959" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		    </ul>
+		    <ul class="conference">
+		      <li>I. V. Bajić, &quot;Efficient error control for wireless video multicast,&quot; <em>Proc. IEEE Workshop on Multimedia Signal Processing (MMSP’06)</em>, pp. 306-309, Victoria, BC, Canada, Oct. 2006. </li> 
+		      <li>I. V. Bajić, &quot;Non-causal error control for wireless video streaming with noncoherent signaling,&quot; <em>Proc. IEEE ISCAS'06</em>, pp. 690-693, Kos Island, Greece, May 2006. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1692679&isnumber=35661" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		    </ul>
+
+		<p><strong>2005</strong> </p>
+		    <ul class="journal">
+		      <li>Y. Shan, I. V. Bajić, S. Kalyanaraman, and J. W. Woods, &quot;Overlay multi-hop FEC scheme for video streaming,&quot; <em>Signal Processing: Image Commun.</em>, vol. 20, no. 8, pp. 710-727, September 2005. (Special Issue on Video Networking) [<a href="http://www.sciencedirect.com/science?_ob=MImg&amp;_imagekey=B6V08-4G94G8V-3-15&amp;_cdi=5640&amp;_user=955653&amp;_orig=browse&amp;_coverDate=09/30/2005&amp;_sk=999799991&amp;view=c&amp;wchp=dGLbVlz-zSkzV&amp;md5=a7d8de1f088f3656bd1b834317548c95&amp;ie=/sdarticle.pdf" class="bodyText style3" target="_blank">pdf</a>] (Among <a href="http://top25.sciencedirect.com/index.php?subject_area_id=12&journal_id=09235965&cat_id=5" target="_blank" class="style3">top 25</a> downloaded papers for this journal in the period July - September 2005.) </li>
+		    </ul>
+		    <ul class="conference">
+		      <li>Y. Shan, S. Kalyanaraman, J. W. Woods, and  I. V. Bajić, &quot;Joint source-network error control coding for scalable  overlay video streaming,&quot; <em>Proc. IEEE ICIP'05</em>, vol. 1, pp. 177-180, Genova, Italy, September 2005. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1529716&isnumber=32660" class="bodyText style3" target="_blank">IEEEXplore</a>]</li>
+		      <li>X. Yu, J. W.  Modestino, and I. V. Bajić, &quot;Performance analysis of the efficacy of  packet-level FEC in improving video transport over networks,&quot; <em>Proc. IEEE ICIP'05</em>, vol. 2, pp. 177-180, Genova, Italy, September 2005. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1530020&isnumber=32661" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>X. Yu, J. W. Modestino, and I. V. Bajić,  &quot;Modeling and analysis of multipath video transport over lossy networks  using packet-level FEC,&quot; <em>Proc. DMS'05</em>, pp. 265-270, Banff, AB, Canada, September 2005. [<a href="http://www.sfu.ca/~ibajic/pubs/Yu_Modestino_Bajic_DMS2005.pdf" class="bodyText style3" target="_blank">pdf</a>] </li>
+		      <li>I. V. Bajić, &quot;Non-causal error control for video streaming over wireless packet networks,&quot; <em>Proc. IEEE WirelessCom’05</em>, pp. 1106-1111, Maui, HI, Jun. 2005.  </li>
+		      <li>I. V. Bajić, &quot;Detection-theoretic analysis of MatInspector,&quot; <em>Proc. IEEE Workshop on Genomic Signal Processing and Statistics (GENSIPS’05)</em>, New Port, RI, May 2005.  </li>
+		    </ul>
+
+		<p><strong>2004</strong> </p>
+		    <ul class="book">
+		       <li>V. B. Bajić and I. V. Bajić, &quot;How neural networks find promoters using recognition of micro-structural promoter components,&quot; Chapter 5 in <em>The Practical Bioinformatician</em>, (L. Wong, Ed.), pp. 91-122, World Scientific, 2004. ISBN 9-812-38846-X [<a href="http://www.amazon.com/The-Practical-Bioinformatician-Limsoon-Wong/dp/9812566651" class="bodyText style3" target="_blank">amazon</a>]. </li>
+		    </ul>
+		    <ul class="conference">
+		      <li>Q. Qu, I. V. Bajić, X. Tian, and J. W.  Modestino, &quot;On the effects of path correlation in multi-path video  communications over packet networks,&quot; <em>Proc. IEEE Globecom'04</em>, vol. 2, pp. 977-981, Dallas, TX, Nov.-Dec. 2004. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1378105&isnumber=30078" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>Y. Shan, I. V. Bajić, S. Kalyanaraman, and J. W. Woods, &quot;Overlay multi-hop FEC scheme for video streaming over peer-to-peer networks,&quot; <em>Proc. IEEE ICIP’04</em>, vol. 5, pp. 3133-3136, Singapore, Oct. 2004.</li>
+		      <li>I. V. Bajić, &quot;Optimal subsampling of circularly bandlimited images,&quot; <em>Proc. IEEE ICASSP'04</em>, vol. 3, pp. 313-316, Montreal, Canada, May 2004. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1326544&isnumber=29345" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>I. V. Bajić, &quot;Adaptive MAP error concealment for dispersively packetized images,&quot; <em>Proc. IEEE Int. Symposium on Multimedia Software Engineering (MSE’04)</em>, pp. 52-59, Miami, FL, Dec. 2004. </li>
+		    </ul>
+
+		<p><strong>2003</strong> </p>
+		    <ul class="journal">
+		      <li>I. V. Bajić and J. W. Woods, &quot;Domain-based multiple description coding of images and video,&quot; <em>IEEE Trans. Image Processing</em>, vol. 12, no. 10, pp. 1211-1225, October 2003. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1233563&isnumber=27641" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		      <li>I. V. Bajić and J. W. Woods, &quot;Maximum minimal distance partitioning of the Z<sup>2</sup> lattice,&quot; <em>IEEE Trans. Inform. Theory</em>, vol. 49, no. 4, pp. 981-992, April 2003. [<a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?tp=&arnumber=1193805&isnumber=26848" class="bodyText style3" target="_blank">IEEEXplore</a>] </li>
+		    </ul>
+		    <ul class="conference">
+		      <li>I. V. Bajić, O. Tickoo, A. Balan, S. Kalyanaraman, and J. W. Woods, &quot;Integrated end-to-end buffer management and congestion control for scalable video communications,&quot; <em>Proc. IEEE ICIP'03</em>, vol. III, pp. 257-260, Barcelona, Spain, Sep. 2003. (<b>IBM Research Student Travel Grant</b>) </li>
+		      <li>I. V. Bajić and J. W. Woods, &quot;EZBC video streaming with channel coding and error concealment,&quot; <em>Proc. SPIE VCIP'03</em>, vol. 5150, pp. 512 – 522, Lugano, Switzerland, Jul. 2003.</li>
+		    </ul>
+		    
+		<p><strong>2002</strong> </p>
+		    <ul class="conference">
+		      <li>I. V. Bajić and J. W. Woods, &quot;Concatenated multiple description coding of frame-rate scalable video,&quot; <em>Proc. IEEE ICIP'02</em>, vol. II, pp. 193-196, Rochester, NY, Sep. 2002. </li>
+		      <li>I. V. Bajić and J. W. Woods, &quot;Domain-based multiple description coding of images and video,&quot; <em>Proc. SPIE VCIP'02</em>, pp. 124-135, San Jose, CA, Jan. 2002.</li>
+		    </ul>
+			
+		<p><strong>2000</strong> </p>
+		    <ul class="conference">
+		      <li>I. V. Bajić, J. W. Woods, and A. M. Chaudry, &quot;Robust transmission of packet video through dispersive packetization and error concealment,&quot; <em>Proc. Packet Video Workshop (PV2000)</em>, Cagliari, Sardinia, Italy, May 2000.</li>
+		    </ul>
+	</div>
+	
+	
+	<!-- Software -->
+    <div class="docs-section" id="software">
+	    <h6 class="docs-header">Software</h6>
+		<p>The software below is provided as is, without any warranty, expressed or implied. It is free for academic and non-commercial use. If you use the software in your research, please cite the corresponding references.</p>
+		
+		<strong>Adaptive hole filling for 3D point clouds</strong> - Implementation of exemplar-based hole filling from the SPL 2018 paper. <a href="https://www.researchgate.net/publication/324797887_code">Download</a>. 
+        <ul class="ref-software"> 
+			<li>C. Dinesh, I. V. Bajić, and G. Cheung, “Adaptive non-rigid inpainting of 3D point cloud geometry,” <em>IEEE Signal Processing Letters</em>, vol. 25, no. 6, pp. 878-882, Jun. 2018. [<a href="https://www.researchgate.net/publication/324798026_Adaptive_Non-Rigid_Inpainting_of_3D_Point_Cloud_Geometry" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+        </ul>
+		<strong>Exemplar-based hole filling for 3D point clouds</strong> - Implementation of exemplar-based hole filling from the VCIP 2017 paper. <a href="https://www.researchgate.net/publication/321780814_code" target="_blank" class="bodyText style3">Download</a>. 
+        <ul class="ref-software"> 
+			<li>C. Dinesh, I. V. Bajić, and G. Cheung, “Exemplar-based framework for 3D point cloud hole filling,” <em>Proc. IEEE VCIP'17</em>, St. Petersburg, FL, Dec. 2017. [<a href="https://www.researchgate.net/publication/319851799_Exemplar-based_Framework_for_3D_Point_Cloud_Hole_Filling" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+        </ul>
+		
+		<strong>Color Gaussian jet features for image quality assessment</strong> - Implementation of Color Gaussian jet features for quality assessment of multiply-distorted images. <a href="https://www.researchgate.net/publication/320457073_Code_for_ColorJet-IQA" target="_blank" class="bodyText style3">Download</a>. 
+        <ul class="ref-software"> 
+			<li>H. Hadizadeh and I. V. Bajić, “Color Gaussian jet features for no-reference quality assessment of multiply-distorted images,” <i>IEEE Signal Processing Letters</i>, vol. 23, no. 12, pp. 1717-1721, Dec. 2016. [<a href="https://www.researchgate.net/publication/309141844_Color_Gaussian_Jet_Features_For_No-reference_Quality_Assessment_of_Multiply-distorted_Images" class="bodyText style3" target="_blank">ResearchGate</a>]</li>
+        </ul>
+		
+		<strong>No-reference image quality assessment</strong> - A tool to evaluate image quality without a reference image. <a href="http://www.sfu.ca/~ibajic/software/WPD_NR_IQA.rar" target="_blank" class="bodyText style3">Download</a>. (for password, please send an e-mail with your name and affiliation to hadi.sfu@gmail.com)<br />
+        <ul class="ref-software"> 
+			<li>H. Hadizadeh and I. V. Bajić, “No-reference image quality assessment using statistical wavelet-packet features,” <i>Pattern Recognition Letters</i>, vol. 80, pp. 144–149, Sep. 2016. [<a href="http://ac.els-cdn.com/S0167865516301349/1-s2.0-S0167865516301349-main.pdf?_tid=0d047ffa-38ae-11e6-8d98-00000aab0f26&acdnat=1466623267_8094fb94560e428250851a07f5028138" class="bodyText style3" target="_blank">pdf</a>]</li>
+        </ul>
+		
+		<strong>How many bits does it take for a stimulus to be salient?</strong> - Implementation of saliency estimation in video based on Operational Block Description Length (OBDL). <a href="http://www.sfu.ca/~ibajic/software/kvbs_cvpr2015.rar" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>S. H. Khatoonabadi, N. Vasconcelos, I. V. Bajić, and Y. Shan, “How many bits does it take for a stimulus to be salient?,” <i>Proc. IEEE CVPR'15</i>, pp. 5501-5510, Boston, MA, Jun. 2015. [<a href="https://www.researchgate.net/publication/274382813_How_many_bits_does_it_take_for_a_stimulus_to_be_salient" class="style7" target="_blank">pdf</a>]</li>
+        </ul>
+		
+		<strong>Attention retargeting by color manipulation</strong> - Implementation of an attention retargeting method based on color manipulation. <a href="https://www.researchgate.net/publication/265467626_Color_PIVP2014_implementation" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>V. A. Mateescu and I. V. Bajić, “Attention retargeting by color manipulation in images,” <i>Proc. ACM Multimedia PIVP</i>, pp. 15-20, Orlando, FL, Nov. 2014. [<a href="http://dl.acm.org/citation.cfm?id=2663009&CFID=456739913&CFTOKEN=17248534" class="style7" target="_blank">ACM DL</a>]</li>
+        </ul>
+		
+		<strong>Subliminal flicker</strong> - Experiments with subliminal flicker to guide attention in natural images. <a href="https://www.researchgate.net/publication/265467451_Flicker_PIVP2014_supplementary" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>V. A. Mateescu and I. V. Bajić, “Can subliminal flicker guide attention in natural images?,” <i>Proc. ACM Multimedia PIVP</i>, pp. 33-34, Orlando, FL, Nov. 2014. [<a href="http://dl.acm.org/citation.cfm?id=2663012&CFID=456739913&CFTOKEN=17248534" class="style7" target="_blank">ACM DL</a>]</li>
+        </ul>
+		
+		<strong>Compressed-domain correlates of fixations in video</strong> - Implementation of visual saliency estimation methods for compressed video from the following two papers.
+		<br> <a href="http://www.sfu.ca/~ibajic/software/kbs_pivp2014_code.rar" target="_blank" class="bodyText style3">Download PIVP code</a>.
+		<br> <a href="http://www.sfu.ca/~ibajic/software/MTAP2015-code.rar" target="_blank" class="bodyText style3">Download MTAP code</a>.<br>
+        <ul class="ref-software">
+			<li class="style6">S. H. Khatoonabadi, I. V. Bajić, and Y. Shan, “Compressed-domain correlates of fixations in video,” <i>Proc. ACM Multimedia PIVP</i>, pp. 3-8, Orlando, FL, Nov. 2014. [<a href="http://dl.acm.org/citation.cfm?id=2663008&CFID=456739913&CFTOKEN=17248534" class="style7" target="_blank">ACM DL</a>]</li>
+			<li class="style6">S. H. Khatoonabadi, I. V. Bajić, and Y. Shan, “Compressed-domain correlates of human fixations in dynamic scenes,” <i>Multimedia Tools and Applications</i>, vol. 74, no. 22, pp. 10057-10075, Nov. 2015. (Special Issue on Perception Inspired Video Processing) [<a href="https://www.researchgate.net/publication/279525217_Compressed-Domain_Correlates_of_Human_Fixations_in_Dynamic_Scenes" class="style7" target="_blank">ResearchGate</a>]</li>
+        </ul>
+		
+		<strong>Saliency-aware video compression</strong> - Implementation of saliency-aware video compression from the following paper. <a href="https://www.researchgate.net/publication/258935941_SAVC-code" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>H. Hadizadeh and I. V. Bajić, “Saliency-aware video compression,” <em>IEEE Trans. Image Processing</em>, vol. 23, no. 1, pp. 19-33, Jan. 2014. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6605606" class="style7" target="_blank">pdf</a>]</li>
+        </ul>
+		
+	    <strong>Motion visualization in compressed video</strong> - Matlab code to reproduce the results from the following paper. <a href="https://www.researchgate.net/publication/258939590_Visualization" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>S. H. Khatoonabadi and I. V. Bajić, “Still visualization of object motion in compressed video,” <em>Proc. ICME'13 Workshops - MMIX</em>, San Jose, CA, Jul. 2013. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6618333" class="style7" target="_blank">pdf</a>]</li>
+        </ul>
+		
+		<strong>NDLT-based compressed-domain GME</strong> - Matlab code for compressed-domain Global Motion Estimation (GME) based on the Normalized Direct Linear Transform (NDLT) algorithm. <a href="https://www.researchgate.net/publication/258934920_NDLT_Compressed_GME" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>S. H. Khatoonabadi and I. V. Bajić, “Compressed-domain global motion estimation based on the Normalized Direct Linear Transform algorithm,” presented at <em>ITC-CSCC'13</em>, Yeosu, Korea, Jul. 2013. [<a href="https://www.researchgate.net/publication/258021612_Compressed-Domain_Global_Motion_Estimation_Based_on_the_Direct_Linear_Transform_Algorithm" class="style7" target="_blank">ResearchGate</a>]</li>
+        </ul>
+		
+		<strong>Compressed-domain tracking</strong> - Matlab code to reproduce the results from the following paper. <a href="https://www.researchgate.net/publication/258938622_ST-MRF_tracking" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>S. H. Khatoonabadi and I. V. Bajić, "Video object tracking in the compressed domain using spatio-temporal Markov random fields," <em>IEEE Trans. Image Processing</em>, vol. 22, no. 1, pp. 300-313, Jan. 2013. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6272352" class="style7" target="_blank">pdf</a>]</li>
+        </ul>
+		
+		<strong>Joint global motion estimation and motion segmentation</strong> - Matlab code to reproduce the results from the following paper. <a href="https://www.researchgate.net/publication/258938386_GME_SEG_software" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>Y.-M. Chen and I. V. Bajić, "A joint approach to global motion estimation and motion segmentation from a coarsely sampled motion vector field," <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 21, no. 9, pp. 1316-1328, Sep. 2011. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5756650" class="style7" target="_blank">pdf</a>] </li>
+        </ul>
+		
+		<strong>Outlier removal for global motion estimation</strong> - Matlab code for removing motion vector (MV) outliers from the MV field prior to global motion estimation. <a href="https://www.researchgate.net/publication/258938629_OR_GME_software" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>Y.-M. Chen and I. V. Bajić, &quot;Motion vector outlier rejection cascade for global motion estimation,&quot; <em>IEEE Signal Processing Letters</em>, vol. 17, no. 2, pp. 197-200, Feb. 2010. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5337984&isnumber=5314170" class="style7" target="_blank">pdf</a>]</li>
+        </ul>
+		
+		<strong>NAL-SIM</strong> - An interactive simulator of H.264/AVC video coding and transmission. Allows the user to encode a raw YUV video into H.264/AVC bitstream using a variety of options, analyze the bitstream structure (NAL units), simulate the loss of NAL units, and see the effects of loss on the decoded video quality. <a href="https://www.researchgate.net/publication/258938754_NAL-SIM_v10" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>H. Hadizadeh and I. V. Bajić, &quot;NAL-SIM: An interactive simulator for H.264/AVC video coding and transmission,&quot; <em>Proc. IEEE CCNC'10</em>, Las Vegas, NV, Jan. 2010. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5421673" class="style7" target="_blank">pdf</a>] </li>
+        </ul>
+		
+		<strong>mcl.jit</strong> - A library of external objects for video coding, processing, and communication in Max/MSP/Jitter developed under the New Media Initiative grant funded by NSERC and CCA. A separate web page is maintained for it. <a href="mcl.jit.html" class="bodyText style3">Web</a>.<br />
+                <br />
+                <br />
+
+		<strong>Region-based predictive decoding of video</strong> - A Windows executable implementing Xvid MPEG-4 video encoding, and Region-Based Predictive Decoding (RBPD) of the resulting MPEG-4 video bitstreams. <a href="software/RBPD_software.zip" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>Y.-M. Chen and I. V. Bajić, &quot;Region-based predictive decoding of video,&quot; <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 20, no. 3, pp. 452-457, Mar. 2010. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5308425" class="style7" target="_blank">pdf</a>] </li>
+        </ul>
+		
+		<strong>Error concealment for MC-EZBC</strong> - Microsoft Visual C/C++ code for motion-compensated error concealment for MC-EZBC. It includes an early version of MC-EZBC submitted to MPEG in 2002. <a href="http://www.cipr.rpi.edu/research/mcezbc/" target="_blank" class="bodyText style3">Current versions of MC-EZBC</a> are available on the CIPR website. <a href="software/MC_EZBC_MCEC.zip" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>I. V. Bajić and J. W. Woods, &quot;Error concealment for scalable motion-compensated subband/wavelet video coders,&quot; <em>IEEE Trans. Circuits Syst. Video Technol.</em>, vol. 17, no. 4, pp. 508-514, Apr. 2007. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4162520&isnumber=4162519" class="style7" target="_blank">pdf</a>] </li>
+        </ul>
+		
+        <strong>NXSensor</strong> - Nucleosome eXclusion Sequence sensor is a tool for finding   regions of DNA sequences that are likely to be nucleosome-free. The basic idea   behind NXSensor is that the DNA sequence which wraps around the nuclosome needs to have a certain degree of flexibility. DNA flexibility is a necessary (though not the only, and also not sufficient) condition for nucleosome formation. It is known that the intrinsic curvature of a piece of DNA depends on its sequence, and we use that knowledge to find DNA sequences that are fairly rigid. Regions of DNA that have several rigid sequences close to each other are likely to be nucleosome-free. <a href="http://www.sfu.ca/~ibajic/NXSensor/" target="_blank" class="bodyText style3">Web</a>.<br />
+        <ul class="ref-software">
+			<li>P. Luykx, I. V. Bajić, and S. Khuri, &quot;NXSensor web tool for  evaluating DNA for nucleosome exclusion sequences and accessibility to binding   factors,&quot; <em>Nucleic Acids Research</em>, vol. 34, Web Server issue, pp.   W560-W565, July 2006. [<a href="http://nar.oxfordjournals.org/cgi/reprint/34/suppl_2/W560" target="_blank">pdf</a>]</li>
+        </ul>
+        
+		<strong>Maximum minimal distance lattice partitioning (MMDLP)</strong> - Matlab code for generating a partition matrix that solves the constrained sphere packing problem on the Z<sup>2</sup> lattice. <a href="software/mmdlp.m" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>I. V. Bajić and J. W. Woods, &quot;Maximum minimal distance partitioning of the Z<sup>2</sup> lattice,&quot; <em>IEEE Trans. Inform. Theory</em>,   vol. 49, no. 4, pp. 981-992, April 2003. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=1193805&isnumber=26848" class="style7" target="_blank">pdf</a>] </li>
+        </ul>
+		      
+		<strong>Dispersive Packetization (DP) for images</strong> - Microsoft Visual C/C++   code for dispersive packetization of subband/wavelet coded images. Baseline   coder is based on <a href="http://www.geoffdavis.net/dartmouth/wavelet/wavelet.html" target="_blank" class="bodyText style3">Geoff Davis' Kit</a>, with the packetization and error concealment   modules added. <a href="software/DPimage.zip" target="_blank" class="bodyText style3">Download</a>.<br />
+        <ul class="ref-software">
+			<li>I. V. Bajić and J. W. Woods, &quot;Domain-based multiple   description coding of images and video,&quot; <em>IEEE Trans. Image Processing</em>,   vol. 12, no. 10, pp. 1211-1225, October 2003. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=1233563&isnumber=27641" class="style7" target="_blank">pdf</a>] </li>
+			<li>I. V. Bajić, &quot;Adaptive MAP error concealment for dispersively   packetized wavelet-coded images,&quot; <em>IEEE Trans. Image Processing</em>, vol. 15,   no. 5, pp. 1226-1235, May 2006. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=1621244&isnumber=33959" class="style7" target="_blank">pdf</a>] </li>
+        </ul>
+		
+
+	</div>
+	
+	
+	<!-- Datasets -->
+    <div class="docs-section" id="data">
+	    <h6 class="docs-header">Data</h6>
+		<p>The datasets below are provided without any warranty, expressed or implied. They are free for academic and non-commercial use. If you use the data in your research, please cite the corresponding references.</p>
+		
+		<p><strong>SFU-HW-Tracks-v1</strong> - This dataset is an extension of SFU-HW-Objects-v1, and contains unique object IDs for each annotated object in 13 raw HEVC v1 CTC sequences. This allows for benchmarking tracking algorithms and studying the relationship between video compression and tracking.</p>
+		<ul>
+			<li><a href="https://doi.org/10.17632/d5cc83ks6c.1" target=_blank>Download dataset</a> (1 MB)</li>
+		</ul>
+	    References:
+        <ul class="ref-software">
+			<li>T. Tanaka, H. Choi, and I. V. Bajić, “Updating a dataset of labelled objects on raw video sequences with unique object IDs,” <em>Data in Brief</em>, vol. 41, article no. 107892, Apr. 2022. [<a href="https://doi.org/10.1016/j.dib.2022.107892" class="bodyText style3" target="_blank">DOI</a>] </li>
+			<li>T. Tanaka, H. Choi, and I. V. Bajić, &quot;SFU-HW-Tracks-v1: Object tracking dataset on raw video sequences,&quot; arXiv preprint arXiv:2112.14934, Dec. 2021. [<a href="https://arxiv.org/abs/2112.14934" target="_blank">arXiv</a>] </li>
+        </ul>
+		<br>
+		
+		<p><strong>SFU-HW-Objects</strong> - This dataset contains object annotations (bounding boxes and object classes) for raw HEVC v1 CTC sequences.</p>
+		<ul>
+			<li><a href="https://doi.org/10.17632/hwm673bv4m.2" target=_blank>Download SFU-HW-Objects-v1</a> (4 MB)</li>
+			<li><a href="https://doi.org/10.17632/7dvvhvgypp.2" target=_blank>Download SFU-HW-Objects-v2</a> (4 MB)</li>
+		</ul>
+	    References:
+        <ul class="ref-software">
+			<li>H. Choi, E. Hosseini, S. R. Alvar, R. A. Cohen, I. V. Bajić, A. Karabutov, Y. Zhao, and E. Alshina, &quot;[VCM] Object labelled dataset on raw video sequences,&quot; ISO/IEC JTC1/SC29/WG11 MPEG2020/m54737, Jul. 2020. [<a href="http://phenix.it-sudparis.eu/mpeg/doc_end_user/current_document.php?id=75584&id_meeting=183" target="_blank">doc</a>] </li>
+			<li>H. Choi, E. Hosseini, S. R. Alvar, R. A. Cohen, I. V. Bajić, “A dataset of labelled objects on raw video sequences,” <em>Data in Brief</em>, vol. 34, article no. 106701, Feb. 2021. [<a href="https://doi.org/10.1016/j.dib.2020.106701" class="bodyText style3" target="_blank">DOI</a>] </li>
+        </ul>
+		<br>
+		
+		<p><strong>VOC-360</strong> - This dataset includes a collection of images from from the VOC 2012 dataset that have been processed to look like fisheye images coming from a typical 360-degree camera. The dataset allows one to train models for object detection and segmentation on fisheye-looking images. The dataset includes images, object annotations, and segmentation masks.</p>
+		<ul>
+			<li><a href="https://1sfu-my.sharepoint.com/:u:/g/personal/ibajic_sfu_ca/EZlYsoDb0OdNkFV0aVmWx8sBY0kawK5m15UA0rUMs27UhA?e=oGs3cg" target=_blank>Download dataset</a> (2.5 GB)</li>
+		</ul>
+	    References:
+        <ul class="ref-software">
+			<li>J. Fu, I. V. Bajić, and R. G. Vaughan, &quot;Datasets for face and object detection in fisheye images,&quot; <em>Data in Brief</em>, vol. 27, article no. 104752, Dec. 2019. [<a href="https://doi.org/10.1016/j.dib.2019.104752" target="_blank">DOI</a>] </li>
+        </ul>
+		<br>
+		
+		<p><strong>Wider-360</strong> - This dataset includes a collection of images from the Wider Face Detection Benchmark that have been processed to look like fisheye images coming from a typical 360-degree camera. The dataset allows one to train face detectors on fisheye-looking images. The dataset includes images and face annotations.</p>
+		<ul>
+			<li><a href="https://1sfu-my.sharepoint.com/:u:/g/personal/ibajic_sfu_ca/Ee5qQbvf4ulEvY1r1lZgZC0B-SD-ai_oS7sD1nsYErIwGA?e=Eh7x00" target=_blank>Download dataset</a> (7.3 GB)</li>
+		</ul>
+	    References:
+        <ul class="ref-software">
+			<li>J. Fu, I. V. Bajić, and R. G. Vaughan, &quot;Datasets for face and object detection in fisheye images,&quot; <em>Data in Brief</em>, vol. 27, article no. 104752, Dec. 2019. [<a href="https://doi.org/10.1016/j.dib.2019.104752" target="_blank">DOI</a>] </li>
+        </ul>
+		<br>
+		
+		<p><strong>FDDB-360</strong> - This dataset includes a collection of images from the <a href="http://vis-www.cs.umass.edu/fddb/" target=_blank>Face Detection Data Set and Benchmark (FDDB)</a> that haven been processed to look like fisheye images coming from a typical 360-degree camera. The dataset allows one to train face detectors on fisheye-looking images. The dataset includes images, face annotations, sample code to train and test a face detector, as well as a sample face detection model described in the paper below.</p>
+		<ul>
+			<li><a href="https://1sfu-my.sharepoint.com/:u:/g/personal/ibajic_sfu_ca/EUfQn2-XSC5Bt5t7lZmtHU4BNRgTxNRf6N2of_CWqBgplw?e=gOUNlj" target=_blank>Download dataset</a> (1.1 GB)</li>
+		</ul>
+	    References:
+        <ul class="ref-software">
+			<li>J. Fu, S. R. Alvar, I. V. Bajić, and R. G. Vaughan, &quot;FDDB-360: Face detection in 360-degree fisheye images,&quot; <em>Proc. IEEE MIPR'19</em>, pp. 15-19, San Jose, CA, Mar. 2019. [<a href="https://arxiv.org/abs/1902.02777" target="_blank">arXiv</a>] </li>
+        </ul>
+		<br>
+
+		<p><strong>Eye tracking database for standard video sequences</strong> - This dataset includes a database of gaze locations by 15 independent viewers on a set of 12 standard CIF video sequences: Foreman, Bus, City, Crew, Flower Garden, Mother and Daughter, Soccer, Stefan, Mobile Calendar, Harbor, and Tempete. Included are the gaze locations for the first and second viewing of each sequence, their visualizations, heat maps, and sample MATLAB demo files that show how to use the data.</p>
+		<ul>
+			<li><a href="http://www.sfu.ca/~ibajic/datasets/SFU_etdb.rar" target=_blank>Download database</a> (478 MB)</li>
+		</ul>
+	    References:
+        <ul class="ref-software">
+			<li>H. Hadizadeh, M. J. Enriquez, and I. V. Bajić, &quot;Eye-tracking database for a set of standard video sequences,&quot; <em>IEEE Trans. Image Processing</em>, vol. 21, no. 2, pp. 898-903, Feb. 2012. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5986709" target="_blank">pdf</a>] </li>
+        </ul>
+		<br>    
+        
+		<p><strong>Segmented foreground objects</strong> - This dataset includes manually segmented foreground objects that we used as the ground truth in our moving region segmentation. Each set contains segmentation masks, segmented object(s), and original frames.</p>
+		<ul>
+			<li><a href="http://www.sfu.ca/~ibajic/datasets/Table_Tennis_SIF.zip" target=_blank>Table Tennis</a> (SIF, 30fps, 35 frames)</li>
+			<li><a href="http://www.sfu.ca/~ibajic/datasets/Flower_Garden_SIF.zip" target=_blank>Flower Garden</a> (SIF, 30fps, 50 frames)</li>
+			<li><a href="http://www.sfu.ca/~ibajic/datasets/Stefan_CIF.rar" target=_blank>Stefan</a> (CIF, 30fps, 90 frames)</li>
+			<li><a href="http://www.sfu.ca/~ibajic/datasets/Mobile_CIF.rar" target=_blank>Mobile Calendar</a> (CIF, 30fps, 50 frames)</li>
+			<li><a href="http://www.sfu.ca/~ibajic/datasets/Hall_Monitor_CIF.rar" target=_blank>Hall Monitor</a> (CIF, 30fps, 51 frames)</li>
+		</ul>
+	    References:
+        <ul class="ref-software">
+			<li>Y.-M. Chen, I. V. Bajić, and P. Saeedi, &quot;Coarse-to-fine moving region segmentation in compressed video,&quot; <em>Proc. IEEE WIAMIS'09</em>, pp. 45-48, London, UK, May 2009. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5031428&isnumber=5031414" target="_blank">pdf</a>] </li>
+		    <li>Y.-M. Chen and I. V. Bajić, &quot;Compressed-domain moving region segmentation with pixel precision using motion integration,&quot; <em>Proc. IEEE PacRim'09</em>, pp. 442-447, Victoria, BC, August 2009. [<a href="http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5291331&isnumber=5291232" target="_blank">pdf</a>] </li>
+        </ul>
+	</div>
+	
+	
+	<!-- Openings -->
+    <div class="docs-section" id="openings">
+	    <h6 class="docs-header">Openings</h6>
+		 
+		 <!-- 
+		 <p>
+		 <b>Ph.D. Position in Collaborative Intelligence</b><br>
+		 A Ph.D. position in Collaborative Intelligence is available starting September 2021 or soon thereafter. Successful candidate will have experience in video coding or deep learning, ideally both. A record of first-authored research papers in reputable international conferences or journals would be an asset. Exceptional Master's-level applicants who intend to continue with the Ph.D. and satisfy the above conditions will also be considered. People from underrepresented groups, including women, Indigenous Peoples, members of visible minorities, people with disabilities and LGBTQ2+ individuals, are especially encouraged to apply. <br><br>
+		 The first step of the application process is the Preliminary Exam, whose purpose is to assess applicants' knowledge relevant to the position. The exam will be conducted remotely on May 28-30, 2021. No information about the exam will be distributed ahead of time - if you are a strong candidate for this position, you already have the required knowledge to complete the exam. <u>To sign up for the exam, please fill out the following form no later than May 27, 2021, 10:00pm PST:</u> <br>
+		 <a href="https://getfoureyes.com/s/0idrj/" target="_blank">Preliminary Exam Sign-up</a>
+		 </p>
+		 -->
+
+		 No openings at the moment.
+		 <br>
+		 <!--<p> Future openings will be announced here and on Twitter <a href="https://twitter.com/IvanBajic" target=_blank>@IvanBajic</a> </p>
+		 -->
+		 
+		 <!--
+	     <p>Applications are invited for a Ph.D. position in <b>Multimedia Big Data</b>. Requirements: 
+		 <ul>
+			<li> Masters degree in Electrical Engineering, Computer Engineering, or a related field from a recognized university</li>
+			<li> Mathematical proficiency</li>
+			<li> Expertise in image/video processing, C/C++ and Matlab</li>
+			<li> A record of first-authored international publications</li>
+			<li> Excellent English communication skills (see <a href="http://www.sfu.ca/dean-gradstudies/future/international-applicants/english-language-requirements.html" target="_blank">minimum requirements</a>)</li>
+		</ul>
+		To apply, please send a CV, list of publications, and names and contact details of at least three referees to ibajic AT ensc.sfu.ca.</p>
+		 
+		<p>Simon Fraser University is located in the greater Vancouver area, on the southern coast of British Columbia. The University is consistently ranked as one of the top comprehensive universities in Canada, and offers excellent research environment. Vancouver's breathtaking scenery, mild climate, opportunities for outdoor activities, and cultural diversity, are the qualities that make it one of the most desirable places in the world to live and work. Simply Google "Vancouver photos" to see why.</p>
+		-->
+		<br><br><br>
+		 <br><br><br>
+		 <br><br><br>
+		 <br><br><br>
+		 <br><br><br>
+	</div>
+	
+	<center><small>Design based on <a href="http://getskeleton.com/" target="_blank">http://getskeleton.com/</a></small></center>
+  </div>
+
+
+<script>
+// When the user clicks on div, open the popup
+function myPopupFunction_CI() {
+  var popup = document.getElementById("myPopup_CI");
+  popup.classList.toggle("show");
+}
+function myPopupFunction_CfM() {
+  var popup = document.getElementById("myPopup_CfM");
+  popup.classList.toggle("show");
+}
+function myPopupFunction_CV() {
+  var popup = document.getElementById("myPopup_CV");
+  popup.classList.toggle("show");
+}
+function myPopupFunction_PC() {
+  var popup = document.getElementById("myPopup_PC");
+  popup.classList.toggle("show");
+}
+</script>
+
+
+<!-- End Document
+  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
+</body>
+</html>
